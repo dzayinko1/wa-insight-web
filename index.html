@@ -100,7 +100,8 @@ async function load(){
   try{
     const rows=await sb('/rest/v1/clients?select=*&order=updated_at.desc');
     state={clients:rows.map((r,i)=>{const d=r.data||{};return {...d,id:i+1,name:r.name,dept:r.dept,agent:r.agent,
-      checked:Date.parse(r.updated_at)/1000,chat:r.chat||[],issues:d.issues||[],fields:d.fields||{}}})};
+      checked:Date.parse(r.updated_at)/1000,chat:Array.isArray(r.chat)?r.chat:[],issues:Array.isArray(d.issues)?d.issues:[],
+      fields:d.fields&&typeof d.fields==='object'?d.fields:{},summary:String(d.summary||'')}})};
     $('appError').textContent='';render();
   }catch(e){if(e.status===401)signedOut('Please sign in again.');else $('appError').textContent='Could not load: '+e.message}
 }
