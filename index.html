@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://lobakmzpxlwiqavwnkow.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Chat Insight</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#101828;--mute:#667085;--line:#e4e7ec;--soft:#f9fafb;--brand:#2451d6;--brand-soft:#eaf0ff;
+--bad:#b42318;--bad-soft:#fef3f2;--good:#067647;--good-soft:#ecfdf3;--warn:#b54708;--warn-soft:#fffaeb;--shadow:0 1px 3px rgba(16,24,40,.07),0 1px 2px rgba(16,24,40,.04)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#2451d6,#6a8cff);display:grid;place-items:center;color:#fff;font-size:13px}
+.who{display:flex;align-items:center;gap:10px;color:var(--mute)}
+main{max-width:1280px;margin:0 auto;padding:20px 24px 40px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+button{cursor:pointer;font-weight:600}button:hover{background:var(--soft)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}button.primary:hover{background:#1d43b4}
+button.danger{color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.kpi{padding:16px 18px}.kpi h4{margin:0;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.kpi .n{font-size:28px;font-weight:700;margin:4px 0 2px}.kpi p{margin:0;color:var(--mute);font-size:13px}
+.kpi.alert .n{color:var(--bad)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:14px}
+form,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg button{border-radius:99px;padding:6px 14px}.seg button.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.split{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.list{max-height:calc(100vh - 110px);overflow:auto;padding:6px}
+.item{display:flex;gap:11px;width:100%;text-align:left;border:0;border-radius:10px;padding:10px;font-weight:400;background:transparent}
+.item.on,.item.on:hover{background:var(--brand-soft)}.item .t{min-width:0;flex:1}
+.item .t b,.item .t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item .t span{color:var(--mute);font-size:12.5px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}
+.av.lg{width:52px;height:52px;font-size:17px}
+.dot{align-self:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font-size:11px;font-weight:700;display:grid;place-items:center}
+.detail{padding:22px;overflow-wrap:anywhere}
+.head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.head h2{margin:0;font-size:20px}.head .sp{flex:1}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--soft);border:1px solid var(--line);color:var(--mute);margin-right:4px}
+.pill.negative{background:var(--bad-soft);border-color:#fecdca;color:var(--bad)}.pill.positive{background:var(--good-soft);border-color:#abefc6;color:var(--good)}
+h3{margin:22px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.field{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.field small{display:block;color:var(--mute);text-transform:capitalize}.field b{font-size:15px}.field.empty b{color:#98a2b3;font-weight:400}
+.issue{display:flex;gap:9px;background:var(--bad-soft);border:1px solid #fecdca;color:var(--bad);border-radius:10px;padding:9px 12px;margin-bottom:6px}
+.next{background:var(--brand-soft);border-radius:10px;padding:12px 14px;font-weight:600;color:#183a9e}
+.chat{display:flex;flex-direction:column;gap:7px;max-height:380px;overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
+.msg{max-width:78%;width:fit-content;background:var(--card);border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:7px 11px;white-space:pre-wrap}
+.msg.staff{align-self:flex-end;background:var(--brand-soft);border-color:#c7d5fb;border-radius:12px 12px 4px 12px}.msg small{display:block;color:var(--mute);font-size:11px}
+.empty-state{padding:40px;text-align:center;color:var(--mute)}
+.login{max-width:360px;margin:12vh auto;padding:28px}.login form{flex-direction:column;align-items:stretch}.login h2{margin:0 0 4px}
+.err{color:var(--bad);margin:8px 0 0;min-height:1em}
+details.token{margin-top:18px;color:var(--mute)}
+@media(max-width:820px){.split{grid-template-columns:1fr}.list{max-height:280px}main,header{padding-left:14px;padding-right:14px}}
+</style></head><body>
+<header><div class="brand"><span class="logo">CI</span>Chat Insight</div><div class="who" id="who"></div></header>
+<main>
+<div id="login" class="card login" hidden>
+  <h2>Sign in</h2><p style="color:var(--mute);margin-top:0">Access depends on your role and department.</p>
+  <form id="loginForm"><input name="email" type="email" placeholder="Email" autocomplete="username" required>
+  <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button class="primary">Sign in</button></form><p class="err" id="loginError"></p>
+</div>
+<div id="app" hidden>
+  <div class="kpis" id="totals"></div>
+  <div class="tools">
+    <div class="row"><input id="search" type="search" placeholder="Search clients">
+      <div class="row seg" id="filters"><button data-f="all" class="on">All</button><button data-f="HM">HM</button><button data-f="LC">LC</button><button data-f="attention">Needs attention</button></div></div>
+    <button id="reload">Refresh</button>
+  </div>
+  <p class="err" id="appError"></p>
+  <div class="split"><nav class="card list" id="list"></nav><section class="card detail" id="detail"></section></div>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>String(s??'').replace(/[‎‏⁦-⁩]/g,'');
+const when=t=>t?new Date(t*1000).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+const initials=n=>(clean(n).replace(/[^\p{L}\p{N} ]/gu,' ').trim().split(/\s+/).slice(0,2).map(w=>[...w][0]).join('')||'?').toUpperCase();
+function avatar(n,big){let h=0;for(const ch of n)h=(h*31+ch.codePointAt(0))>>>0;h%=360;
+  return `<span class="av ${big?'lg':''}" style="background:hsl(${h} 70% 92%);color:hsl(${h} 55% 32%)">${esc(initials(n))}</span>`}
+let state=null,selected=null,filter='all';
+const session={get:()=>sessionStorage.getItem('token'),set:t=>t?sessionStorage.setItem('token',t):sessionStorage.removeItem('token')};
+async function sb(path,options={}){
+  const headers={apikey:SUPABASE_KEY,'Content-Type':'application/json'};
+  if(session.get())headers.Authorization='Bearer '+session.get();
+  const r=await fetch(SUPABASE_URL+path,{...options,headers});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error_description||j.msg||j.message||r.status);e.status=r.status;throw e}
+  return j;
+}
+function signedOut(message){session.set(null);state=null;$('app').hidden=true;$('login').hidden=false;$('who').textContent='';
+  $('list').innerHTML='';$('detail').innerHTML='';$('totals').innerHTML='';$('loginError').textContent=message||''}
+async function load(){
+  if(!SUPABASE_KEY)return signedOut('The site is not connected to the database yet.');
+  if(!session.get())return signedOut($('loginError').textContent);
+  try{
+    const rows=await sb('/rest/v1/clients?select=*&order=updated_at.desc');
+    state={clients:rows.map((r,i)=>{const d=r.data||{};return {...d,id:i+1,name:r.name,dept:r.dept,agent:r.agent,
+      checked:Date.parse(r.updated_at)/1000,chat:r.chat||[],issues:d.issues||[],fields:d.fields||{}}})};
+    $('appError').textContent='';render();
+  }catch(e){if(e.status===401)signedOut('Please sign in again.');else $('appError').textContent='Could not load: '+e.message}
+}
+function visible(){const q=$('search').value.trim().toLowerCase();
+  return state.clients.filter(c=>(filter==='all'||(filter==='attention'?c.issues.length:c.dept===filter))&&clean(c.name).toLowerCase().includes(q))}
+function render(){
+  $('login').hidden=true;$('app').hidden=false;
+  $('who').innerHTML='<button id="out">Sign out</button>';$('out').onclick=()=>signedOut();
+  const all=state.clients,count=key=>all.reduce((m,c)=>{const k=key(c);if(k)m[k]=(m[k]||0)+1;return m},{});
+  const mood=Object.entries(count(c=>c.sentiment)).map(([k,v])=>`${esc(k)} ${v}`).join(' · ')||'—';
+  const attention=all.filter(c=>c.issues.length).length;
+  const negative=all.length?Math.round(100*all.filter(c=>c.sentiment==='negative').length/all.length)+'%':'—';
+  const budgets=all.map(c=>+String(c.fields.budget||'').split('.')[0].replace(/\D/g,'')).filter(b=>b>=100&&b<=1e6);
+  const areas=Object.entries(count(c=>c.fields.area)).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([a,n])=>`${esc(a)} ${n}`).join(' · ');
+  $('totals').innerHTML=[['Clients',all.length,mood,''],['Need attention',attention,'with open issues',attention?'alert':''],
+    ['Negative',negative,'share of clients now',''],
+    ['Average budget',budgets.length?'RM'+Math.round(budgets.reduce((a,b)=>a+b)/budgets.length).toLocaleString('en-US'):'—',areas||'no areas yet','']]
+    .map(([h,v,n,k])=>`<div class="card kpi ${k}"><h4>${h}</h4><div class="n">${esc(v)}</div><p>${n}</p></div>`).join('');
+  draw();
+}
+function draw(){
+  const rows=visible();if(!rows.some(c=>c.id===selected))selected=rows[0]?.id??null;
+  const listTop=$('list').scrollTop;
+  $('list').innerHTML=rows.map(c=>`<button class="item ${c.id===selected?'on':''}" data-id="${c.id}">${avatar(c.name)}
+    <span class="t"><b>${esc(clean(c.name))}</b><span>${esc(c.dept)} · ${esc(c.summary||'waiting for analysis')}</span></span>
+    ${c.issues.length?`<span class="dot">${c.issues.length}</span>`:''}</button>`).join('')||'<div class="empty-state">No clients here.</div>';
+  $('list').scrollTop=listTop;
+  $('list').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{selected=+b.dataset.id;draw()});
+  const c=rows.find(x=>x.id===selected),box=$('detail');
+  if(!c){box.innerHTML='<div class="empty-state">No cards are available for your account yet.</div>';return}
+  const names={budget:'Budget',area:'Area',bedrooms:'Bedrooms',move_in:'Move in',people:'People',language:'Language'};
+  box.innerHTML=`<div class="head">${avatar(c.name,true)}<div><h2>${esc(clean(c.name))}</h2>
+      <span class="pill">${esc(c.dept)}</span><span class="pill">${esc(c.agent)}</span>${c.stage?`<span class="pill">${esc(c.stage)}</span>`:''}
+      ${c.sentiment?`<span class="pill ${esc(c.sentiment)}">${esc(c.sentiment)}</span>`:''}</div>
+    </div>
+    <div style="color:var(--mute);margin-top:8px">Updated ${when(c.checked)}</div>
+    ${c.issues.length?`<h3>Needs attention</h3>${c.issues.map(i=>`<div class="issue"><b>!</b><span>${esc(i)}</span></div>`).join('')}`:''}
+    <h3>Summary</h3><div>${esc(c.summary||'No summary.')}</div>
+    ${c.next_step?`<h3>Next step</h3><div class="next">${esc(c.next_step)}</div>`:''}
+    <h3>Client data</h3><div class="fields">${Object.entries(names).map(([k,l])=>{const v=c.fields?.[k];return `<div class="field ${v?'':'empty'}"><small>${l}</small><b>${esc(v||'not known')}</b></div>`}).join('')}</div>
+    <h3>Chat (${c.chat.length})</h3><div class="chat" id="chat">${c.chat.map(m=>`<div class="msg ${m.from==='staff'?'staff':''}">${esc(m.text)}<small>${when(m.ts)}</small></div>`).join('')||'<span style="color:var(--mute)">No chat stored.</span>'}</div>`;
+  $('chat').scrollTop=$('chat').scrollHeight;
+}
+$('search').oninput=()=>state&&draw();
+$('filters').onclick=e=>{const b=e.target.closest('[data-f]');if(!b||!state)return;filter=b.dataset.f;
+  $('filters').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginError').textContent='';
+  try{session.set(null);const t=await sb('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});
+    session.set(t.access_token);e.target.reset();load()}catch(x){$('loginError').textContent=x.message}};
+$('reload').onclick=load;
+load();setInterval(()=>{if(session.get()&&!document.hidden)load()},30000);
+</script></body></html>
