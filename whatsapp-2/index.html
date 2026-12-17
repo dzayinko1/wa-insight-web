@@ -395,8 +395,13 @@ $('pdf').onclick=async()=>{
   window.print();
  }catch(e){cleanup();$('syncState').textContent=e.message;}
 };
+let lastVisualCheck=0;
 async function refresh(){if(active===null||busy||!chat||chat.id!==active)return;busy=true;const i=active;try{const d=await api('chat/'+i);if(active!==i)return;chat=d.chat;header();const last=rows.at(-1)?.id??0;const appended=d.messages.filter(r=>r.id>last);const updates=new Map(d.messages.map(r=>[r.id,r]));let visualChange=false;
-if(!demo){const bounds=$('scroll').getBoundingClientRect();
+if(appended.length){const sc=$('scroll'),pos=sc.scrollTop;historyAnchor=null;
+const ids=new Set(rows.map(r=>r.id));rows.push(...appended.filter(r=>!ids.has(r.id)));draw(true);
+if($('follow').checked){queueEnd(true,true);clearActiveBadge();}else{stickEnd=false;sc.scrollTop=pos;unseenCount+=appended.filter(r=>!r.me).length;renderNew();}
+}
+if(!demo&&Date.now()-lastVisualCheck>=4000){lastVisualCheck=Date.now();const bounds=$('scroll').getBoundingClientRect();
 const visible=[...$('messages').querySelectorAll('[data-mid]')].filter(n=>{const box=n.getBoundingClientRect();return box.bottom>=bounds.top-150&&box.top<=bounds.bottom+150;}).map(n=>Number(n.dataset.mid)).slice(0,120);
 if(visible.length){try{const v=await api('visuals/'+i+'?ids='+visible.join(','));if(active!==i)return;
 for(const x of v.messages)if('reactions' in x)updates.set(x.id,x);}catch(_){/* The recent page still refreshes. */}}}
@@ -412,12 +417,11 @@ if(editing){
 }else if(JSON.stringify([item.reactions,item.media,item.media_pending,item.caption,item.duplicate_of])!==JSON.stringify([latest.reactions,latest.media,latest.media_pending,latest.caption,latest.duplicate_of])){
  item.reactions=latest.reactions;item.media=latest.media;item.media_pending=latest.media_pending;item.caption=latest.caption;item.duplicate_of=latest.duplicate_of;visualChange=true;
 }}
-if(visualChange&&!appended.length){const s=$('scroll'),pos=s.scrollTop;draw(true);s.scrollTop=pos;}
-if(appended.length){const sc=$('scroll'),pos=sc.scrollTop;historyAnchor=null;
-const ids=new Set(rows.map(r=>r.id));rows.push(...appended.filter(r=>!ids.has(r.id)));draw(true);
-if($('follow').checked){queueEnd(true,true);clearActiveBadge();}else{stickEnd=false;sc.scrollTop=pos;unseenCount+=appended.filter(r=>!r.me).length;renderNew();}
-}}catch(e){if(active===i)$('syncState').textContent=e.message;}finally{busy=false;}}
-setInterval(()=>{refresh();refreshBadges().catch(()=>{});},3500);
+if(visualChange){const s=$('scroll'),pos=s.scrollTop;draw(true);s.scrollTop=pos;}
+}catch(e){if(active===i)$('syncState').textContent=e.message;}finally{busy=false;}}
+setInterval(()=>{if(!document.hidden)refresh();},1800);
+setInterval(()=>{if(!document.hidden)refreshBadges().catch(()=>{});},4000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();refreshBadges().catch(()=>{});}});
 async function openWorkspace(){await load();if(list.length){const requested=Number(location.hash.slice(1));await select(list.some(c=>c.id===requested)?requested:list[0].id);}}
 logged(Boolean(session));
 if(synthetic){
