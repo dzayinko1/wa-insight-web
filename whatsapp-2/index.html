@@ -114,7 +114,18 @@ header .mark rect{fill:var(--accent)}header .mark path:last-child{stroke:var(--a
 .shared-contact-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--soft);color:var(--link);flex:none}
 .shared-contact>span:last-child{display:grid;gap:1px}.shared-contact strong{font-size:12px;color:var(--muted)}
 .message-link{color:var(--link);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}.message-link:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-</style><header><span class="mark" aria-hidden="true" data-identity="reply-notes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" rx="8" fill="#315b47"/><path d="M15 13h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z" fill="#a8c2a7"/><path d="M8 7h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" fill="#fff"/><path d="M10 11h7m-7 3h5" stroke="#315b47" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>WhatsApp 2</strong><small id="mode">Private workspace</small><button id="logout" hidden>Sign out</button><label class="theme-control"><span>Theme</span><select id="themeChoice" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option><option value="slate">Slate</option><option value="plum">Plum</option></select></label></header><section class="cloud-login" id="login" hidden><h1>Sign in to WhatsApp 2</h1><p>Use your workspace account. Your chat is not public.</p><form id="loginForm" class="stack"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="username"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button class="primary">Sign in</button><small id="loginStatus" role="status"></small></form><a href="?demo=1">Open demo with fictional messages</a></section><main id="workspace" hidden><aside aria-label="Chats"><h2>Contacts</h2><label for="filter">Search chats</label><input id="filter" placeholder="Name or tag" type="search"><div id="contacts" class="stack" style="margin-top:8px"></div><div class="line"></div><form id="importForm" class="stack"><label for="chatName">Add a WhatsApp chat</label><input id="chatName" required maxlength="300" placeholder="Exact name or number"><button class="primary">Import chat</button><small id="importState" role="status"></small></form></aside><section class="center" aria-label="Conversation"><div class="top"><div class="bar"><h1 id="title">Conversation</h1><label class="follow"><input type="checkbox" id="follow" checked> Auto-scroll</label><button id="pdf" hidden>Save PDF</button></div><small id="syncState">Select a chat on the left.</small></div><div class="scroll" id="scroll" tabindex="0" aria-label="Message history"><button id="older" hidden>Load earlier messages</button><div id="messages"></div><div id="messageEnd" aria-hidden="true"></div></div><button id="jumpNew" class="jump-new" hidden type="button"></button></section><section id="notes"><span class="notes-kicker">In the margins</span><h2>Notes and tags</h2><p id="emptyNotes" class="muted">Select a chat to add a note.</p><form id="noteForm" class="note-form" hidden><label for="noteText">Notes</label><textarea id="noteText" maxlength="16000" placeholder="What should you remember?"></textarea><label for="tagText">Tags, separated by commas</label><input id="tagText" maxlength="1500" placeholder="meeting, agreed"><div id="tagList"></div><button>Save</button><small id="saveState" role="status"></small></form><button id="watch" hidden style="margin-top:12px"></button></section></main><section class="print-sheet" id="printSheet"></section><script>
+
+@media print{
+html,body{color-scheme:light!important;background:#fff!important}
+body.printing>header,body.printing>main,body.printing>.cloud-login{display:none!important}
+body.printing>.print-sheet{display:block!important;background:#fff;color:#222}
+.print-sheet h1{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.print-sheet .print-eyebrow{font:700 8pt system-ui,sans-serif;letter-spacing:.12em;color:#315b47;margin-bottom:3mm}
+.print-sheet h2{margin:4mm 0 2mm;border-bottom:1px solid #dcd6c9;padding-bottom:1.2mm;break-after:avoid;letter-spacing:0}
+.print-sheet article p{white-space:pre-wrap}
+.print-sheet .message-link{color:#254a38;text-decoration:underline}
+}
+</style><header><span class="mark" aria-hidden="true" data-identity="reply-notes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" rx="8" fill="#315b47"/><path d="M15 13h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z" fill="#a8c2a7"/><path d="M8 7h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" fill="#fff"/><path d="M10 11h7m-7 3h5" stroke="#315b47" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>WhatsApp 2</strong><small id="mode">Private workspace</small><button id="logout" hidden>Sign out</button><label class="theme-control"><span>Theme</span><select id="themeChoice" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option><option value="slate">Slate</option><option value="plum">Plum</option></select></label></header><section class="cloud-login" id="login" hidden><h1>Sign in to WhatsApp 2</h1><p>Use your workspace account. Your chat is not public.</p><form id="loginForm" class="stack"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="username"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button class="primary">Sign in</button><small id="loginStatus" role="status"></small></form><a href="?demo=1">Open demo with fictional messages</a></section><main id="workspace" hidden><aside aria-label="Chats"><h2>Contacts</h2><label for="filter">Search chats</label><input id="filter" placeholder="Name or tag" type="search"><div id="contacts" class="stack" style="margin-top:8px"></div><div class="line"></div><form id="importForm" class="stack"><label for="chatName">Add a WhatsApp chat</label><input id="chatName" required maxlength="300" placeholder="Exact name or number"><button class="primary">Import chat</button><small id="importState" role="status"></small></form></aside><section class="center" aria-label="Conversation"><div class="top"><div class="bar"><h1 id="title">Conversation</h1><label class="follow"><input type="checkbox" id="follow" checked> Auto-scroll</label><button id="pdf" hidden title="Print or save this conversation as PDF">Save PDF</button></div><small id="syncState">Select a chat on the left.</small></div><div class="scroll" id="scroll" tabindex="0" aria-label="Message history"><button id="older" hidden>Load earlier messages</button><div id="messages"></div><div id="messageEnd" aria-hidden="true"></div></div><button id="jumpNew" class="jump-new" hidden type="button"></button></section><section id="notes"><span class="notes-kicker">In the margins</span><h2>Notes and tags</h2><p id="emptyNotes" class="muted">Select a chat to add a note.</p><form id="noteForm" class="note-form" hidden><label for="noteText">Notes</label><textarea id="noteText" maxlength="16000" placeholder="What should you remember?"></textarea><label for="tagText">Tags, separated by commas</label><input id="tagText" maxlength="1500" placeholder="meeting, agreed"><div id="tagList"></div><button>Save</button><small id="saveState" role="status"></small></form><button id="watch" hidden style="margin-top:12px"></button></section></main><section class="print-sheet" id="printSheet"></section><script>
 const $=id=>document.getElementById(id), labels={1:'Photo',2:'Video',3:'Voice message',4:'Contact',5:'Location',8:'Document',15:'Sticker'};
 const followKey="wa2.follow."+location.pathname;
 try{$("follow").checked=localStorage.getItem(followKey)!=="0";}catch(_){}
@@ -313,7 +324,7 @@ for(const next of [...items.children]){
 }
 for(const n of [...m.childNodes])if(!keep.has(n))n.remove();
 if(!m.children.length)m.textContent='No messages in this chat yet.';$('older').hidden=!more;}
-function header(){if(!chat)return;$('title').textContent=chat.name;$('syncState').textContent=demo?'Demo chat':(chat.error||(!chat.watched?'Sync paused':(chat.synced?'Checked at '+time(chat.synced,{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Waiting for sync')));$('watch').hidden=true;$('pdf').hidden=true;$('watch').textContent=chat.watched?'Pause sync':'Resume sync';}
+function header(){if(!chat)return;$('title').textContent=chat.name;$('syncState').textContent=demo?'Demo chat':(chat.error||(!chat.watched?'Sync paused':(chat.synced?'Checked at '+time(chat.synced,{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Waiting for sync')));$('watch').hidden=true;$('pdf').hidden=false;$('watch').textContent=chat.watched?'Pause sync':'Resume sync';}
 async function select(i){active=i;historyAnchor=null;stickEnd=false;contacts();$('saveState').textContent='';$('noteForm').hidden=true;try{const d=await api('chat/'+i+'?latest=100');if(active!==i)return;chat=d.chat;rows=d.messages;more=d.more;header();draw();clearActiveBadge();$('scroll').scrollTop=$('scroll').scrollHeight;if($('follow').checked)queueEnd(true);$('noteText').value=chat.notes;$('tagText').value=chat.tags;tags();$('emptyNotes').hidden=true;$('noteForm').hidden=false;}catch(e){if(active===i)$('syncState').textContent=e.message;}}
 $('older').onclick=async()=>{
  const i=active,sc=$('scroll'),height=sc.scrollHeight,pos=sc.scrollTop;
@@ -327,30 +338,54 @@ $('filter').oninput=contacts;$('tagText').oninput=tags;
 $('noteForm').onsubmit=async e=>{e.preventDefault();const i=active;try{await api('chat/'+i,{notes:$('noteText').value,tags:$('tagText').value});if(active===i)$('saveState').textContent='Saved on this Mac.';await load();}catch(e){$('saveState').textContent=e.message;}};
 $('watch').onclick=async()=>{const i=active;try{const value=!chat.watched;await api('chat/'+i,{watched:value});if(active===i){chat.watched=value;header();}}catch(e){$('syncState').textContent=e.message;}};
 $('importForm').onsubmit=async e=>{e.preventDefault();const b=e.currentTarget.querySelector('button');b.disabled=true;$('importState').textContent='Importing…';try{const d=await api('import',{name:$('chatName').value});$('importState').textContent='New messages: '+d.count;await load();await select(d.id);}catch(e){$('importState').textContent=e.message;}finally{b.disabled=false;}};
+
 $('pdf').onclick=async()=>{
-const i=active, button=$('pdf'), sheet=$('printSheet');button.disabled=true;button.textContent='Preparing PDF…';
-try{
- const page=await api('chat/'+i), pages=[page.messages];let cur=page;
- while(cur.more){cur=await api('chat/'+i+'?before='+cur.messages[0].id);pages.push(cur.messages);}
- sheet.replaceChildren();
- const el=(tag,t,parent=sheet)=>{const n=document.createElement(tag);n.textContent=t;parent.append(n);return n;};
- el('h1',page.chat.name);
- const meta=el('div','');meta.className='print-meta';el('p','WhatsApp conversation · '+pages.reduce((n,x)=>n+x.length,0)+' messages',meta);
- if(page.chat.tags)el('p','Tags: '+page.chat.tags,meta);
- if(page.chat.notes)el('p','Chat notes: '+page.chat.notes,meta).style.whiteSpace='pre-wrap';
- let day=null;
- for(const r of chronological(pages.flat())){
-  if(!displayable(r))continue;const d=time(r.ts,{day:'numeric',month:'long',year:'numeric'});if(d&&d!==day){el('h2',d);day=d;}
-  const a=el('article','');if(r.highlight)a.className='marked';
-  el('b',(r.me?'Me':page.chat.name)+' · '+time(r.ts,{hour:'2-digit',minute:'2-digit'}),a);
-  el('p',r.body||('['+(labels[r.kind]||'Non-text message')+']'),a);
-  if(r.caption&&r.caption!==r.body)el('p',r.caption,a);
-  if(r.note)el('p','Note: '+r.note,a).className='print-note';
- }
- document.body.classList.add('printing');
- const title=document.title;document.title=page.chat.name+' — WhatsApp 2';
- try{window.print();}finally{document.title=title;document.body.classList.remove('printing');sheet.replaceChildren();}
-}catch(e){$('syncState').textContent=e.message;}finally{button.disabled=false;button.textContent='Save PDF';}};
+ const i=active,button=$('pdf'),sheet=$('printSheet');
+ if(i===null||button.disabled)return;
+ const title=document.title;
+ function cleanup(){window.removeEventListener('afterprint',cleanup);document.title=title;document.body.classList.remove('printing');sheet.replaceChildren();button.disabled=false;button.textContent='Save PDF';}
+ button.disabled=true;button.textContent='Preparing PDF…';
+ try{
+  let page=await api('chat/'+i),cursor=null;
+  const selected=page.chat,all=new Map();
+  for(;;){
+   if(i!==active){cleanup();return;}
+   for(const r of page.messages)all.set(r.id,r);
+   if(!page.more)break;
+   const next=page.messages[0]?.id;
+   if(!Number.isSafeInteger(next)||next===cursor)throw Error('Could not finish loading this conversation.');
+   cursor=next;page=await api('chat/'+i+'?before='+cursor);
+  }
+  const rows=chronological([...all.values()]).filter(displayable);
+  sheet.replaceChildren();
+  const el=(tag,t,parent=sheet)=>{const n=document.createElement(tag);n.textContent=t;parent.append(n);return n;};
+  el('div','WHATSAPP 2  /  CONVERSATION').className='print-eyebrow';
+  el('h1',selected.name);
+  const meta=el('div','');meta.className='print-meta';el('p',rows.length+' messages · '+new Date().toLocaleDateString('en',{dateStyle:'medium'}),meta);
+  if(selected.tags)el('p','Tags: '+selected.tags,meta);
+  if(selected.notes)el('p','Chat notes: '+selected.notes,meta).style.whiteSpace='pre-wrap';
+  let day=null;
+  for(const r of rows){
+   const d=time(r.ts,{day:'numeric',month:'long',year:'numeric'});
+   if(d&&d!==day){el('h2',d);day=d;}
+   const a=el('article','');if(r.highlight)a.className='marked';
+   el('b',(r.me?'Me':selected.name)+(r.ts==null?'':' · '+time(r.ts,{hour:'2-digit',minute:'2-digit'})),a);
+   if(r.quote?.snippet)el('p','Reply to: '+r.quote.snippet,a).className='print-note';
+   if(r.kind===4)el('p','[Shared contact]',a);
+   else {
+    const val=r.body||('['+(labels[r.kind]||'Attachment')+']');
+    appendLinkedText(el('p','',a),val);
+    if(r.caption&&r.caption!==r.body)appendLinkedText(el('p','',a),r.caption);
+   }
+   if(r.reactions?.length)el('p',r.reactions.join(' '),a).className='print-note';
+   if(r.note)el('p','Note: '+r.note,a).className='print-note';
+  }
+  document.title=selected.name+' — WhatsApp 2';
+  document.body.classList.add('printing');
+  window.addEventListener('afterprint',cleanup,{once:true});
+  window.print();
+ }catch(e){cleanup();$('syncState').textContent=e.message;}
+};
 async function refresh(){if(active===null||busy||!chat||chat.id!==active)return;busy=true;const i=active;try{const d=await api('chat/'+i);if(active!==i)return;chat=d.chat;header();const last=rows.at(-1)?.id??0;const appended=d.messages.filter(r=>r.id>last);const updates=new Map(d.messages.map(r=>[r.id,r]));let visualChange=false;
 if(!demo){const bounds=$('scroll').getBoundingClientRect();
 const visible=[...$('messages').querySelectorAll('[data-mid]')].filter(n=>{const box=n.getBoundingClientRect();return box.bottom>=bounds.top-150&&box.top<=bounds.bottom+150;}).map(n=>Number(n.dataset.mid)).slice(0,120);
