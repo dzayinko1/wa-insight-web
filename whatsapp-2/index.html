@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp 2 · Workspace</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23315b47%22%2F%3E%3Cpath%20d%3D%22M15%2013h9a2%202%200%200%201%202%202v6a2%202%200%200%201-2%202h-1v3l-4-3h-4a2%202%200%200%201-2-2v-6a2%202%200%200%201%202-2Z%22%20fill%3D%22%23a8c2a7%22%2F%3E%3Cpath%20d%3D%22M8%207h11a2%202%200%200%201%202%202v7a2%202%200%200%201-2%202h-6l-4%203v-3H8a2%202%200%200%201-2-2V9a2%202%200%200%201%202-2Z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M10%2011h7m-7%203h5%22%20stroke%3D%22%23315b47%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"><script>
 (()=>{const media=matchMedia("(prefers-color-scheme: dark)"),key="wa2.theme."+location.pathname;
-let choice="system";try{const saved=localStorage.getItem(key);if(["system","light","dark","sepia","slate","plum","studio"].includes(saved))choice=saved;}catch(_){}
+let choice="studio";try{const saved=localStorage.getItem(key);if(["system","light","dark","sepia","slate","plum","studio"].includes(saved))choice=saved;}catch(_){}
+if(new URLSearchParams(location.search).get("style")==="studio")choice="studio";
 function apply(){document.documentElement.dataset.theme=choice==="system"?(media.matches?"dark":"light"):choice;}
 apply();media.addEventListener?.("change",apply);
 document.addEventListener("DOMContentLoaded",()=>{const el=document.getElementById("themeChoice");el.value=choice;el.onchange=()=>{choice=el.value;try{localStorage.setItem(key,choice);}catch(_){}apply();};});
@@ -125,50 +126,84 @@ body.printing>.print-sheet{display:block!important;background:#fff;color:#222}
 .print-sheet article p{white-space:pre-wrap}
 .print-sheet .message-link{color:#254a38;text-decoration:underline}
 }
-/* Context Studio Contacts + Master: contact book and aligned transcript. */
-@media screen {
-html[data-theme=studio] body{--canvas:#f6f7fb;--panel:#fff;--reading:#fff;--ink:#202840;--muted:#56637d;--line:#e1e5ef;--accent:#5745c4;--link:#4f39b4;--soft:#eeebff;--hover:#f0edf9;--own:#f7f5ff;--mark-bg:#fff0bd;--mark-line:#b88a34;--focus:#6550cc;--margin:#f4f2fc;--pencil:#51407f;--bubble:#fff;--active-ink:#41318a}
+/* context-studio-exact: Contacts book and Master reading mode */
+@media screen{
+html[data-theme=studio] body{--canvas:#f6f7fb;--panel:#fff;--reading:#fff;--ink:#222d48;--muted:#64708b;--line:#e5e8f2;--accent:#5745c4;--link:#5745bd;--soft:#eeebff;--hover:#f9f9ff;--own:#ddf3ed;--mark-bg:#fffbec;--mark-line:#cc922a;--focus:#5745c4;--margin:#f7f8fc;--pencil:#5948ad;--bubble:#fff;--active-ink:#5039bb;--author-line:#c6bfef;--mine-line:#91cfbe;--mine-name:#137066;--chip:#f1f3f7}
 html[data-theme=studio] .primary:hover,html[data-theme=studio] .jump-new:hover{background:#4735a9}
-header{padding-inline:max(18px,calc((100% - 1328px)/2));background:var(--reading)}
-header strong,h1,#notes h2{font-family:inherit;font-weight:650;letter-spacing:-.035em}
-main{width:min(calc(100% - 40px),1328px);margin:18px auto;height:calc(100dvh - 96px);gap:14px;grid-template-columns:clamp(166px,16vw,216px) minmax(0,1fr) clamp(174px,17vw,224px)}
-main>aside,.center,#notes{border:1px solid var(--line);border-radius:10px;min-width:0}
-main>aside,#notes{padding:16px 13px}
-main>aside h2{font-size:16px;letter-spacing:-.021em;color:var(--ink);text-transform:none;margin:0 0 12px}
-aside .contact[aria-current=true]{border-color:var(--line);background:var(--soft)}
-aside .contact:not([aria-current=true]){color:var(--ink)}
-.contact>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
-.avatar{border-radius:50%}
-.center .top{padding:13px 16px}
-h1{font-size:clamp(20px,2.4vw,28px);overflow-wrap:anywhere}
-.bar{flex-wrap:wrap}
-.scroll{padding:6px 0 18px}
-#older{margin:8px 14px}
-#messages{font-size:14px}
-#messages>.day{justify-content:flex-start;gap:9px;padding:0 14px;margin:15px 0 5px;font-weight:650}
-#messages>.day::before{display:none}
-#messages>.entry{display:grid;grid-template-columns:minmax(72px,17%) minmax(0,1fr) minmax(105px,25%);gap:12px;align-items:stretch;padding:9px 14px;border-bottom:1px solid var(--line)}
-#messages>.entry:focus-within{background:var(--hover)}
-.entry .entry-by{display:grid;align-content:start;gap:2px;font-size:11px;color:var(--muted);line-height:1.4;padding-top:5px;overflow-wrap:anywhere}
-.entry .entry-by strong{color:var(--ink);font-size:12px;font-weight:650}
-.entry.own .entry-by strong{color:var(--link)}
-#messages .entry .bubble{max-width:none;width:100%;min-width:0;margin:0;padding:4px 8px;border:1px solid transparent;border-radius:5px;background:transparent}
-#messages .entry .mine{background:var(--own)}
-#messages .entry .marked{background:var(--mark-bg);border-color:var(--mark-line)}
-.entry .margin{min-width:0;padding:2px 0 2px 9px;border-left:1px solid var(--line)}
-.entry .actions{margin-top:2px;align-items:flex-start}
-.entry .actions button{padding-inline:4px;text-align:left}
-.entry .annotation{font:inherit;font-size:12px;margin:0 0 3px;padding:3px 5px}
+body{font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{height:72px;min-width:0;padding:0 max(12px,calc((100% - 1100px)/2));gap:12px;background:var(--panel)}
+header strong,h1,#notes h2{font-family:inherit;letter-spacing:-.025em;font-weight:650}
+header strong{font-size:20px}
+main[data-view=contacts]{display:block;width:min(1000px,94%);height:auto;min-height:0;margin:30px auto 0;padding:0 0 70px}
+main[data-view=contacts]>.center,main[data-view=contacts]>#notes,main[data-view=chat]>aside{display:none}
+main[data-view=contacts]>aside{padding:0;border:0;border-radius:0;overflow:visible;background:transparent}
+.contact-bookbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.contact-bookbar h1{font-size:30px;line-height:1.2;color:var(--ink)}
+.contact-bookbar small{font-size:14px}
+main[data-view=contacts] #filter{width:min(100%,275px);min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+main[data-view=contacts] #contacts{display:grid;gap:0;margin:0!important;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+main[data-view=contacts] #contacts:not(:has(.contact)){padding:32px;text-align:center;color:var(--muted)}
+main[data-view=contacts] .contact{display:grid;grid-template-columns:40px minmax(0,1.2fr) minmax(0,.75fr) auto 18px;gap:12px;min-height:68px;width:100%;max-width:none;padding:14px 22px;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);background:transparent;font-size:15px}
+main[data-view=contacts] .contact:last-child{border-bottom:0}
+main[data-view=contacts] .contact:hover{background:var(--hover)}
+main[data-view=contacts] .contact:focus-visible{outline-offset:-3px}
+.contact>span:nth-child(2){font-weight:650;overflow-wrap:anywhere}
+.contact .avatar{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--link)}
+.contact .contact-meta{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact .contact-badge{grid-column:4}
+.contact .contact-arrow{grid-column:5;color:var(--muted);font-size:17px}
+#importForm{max-width:430px}
+main[data-view=chat]{grid-template-columns:minmax(0,1fr);gap:0;margin:0;width:100%;height:calc(100dvh - 72px);min-height:0}
+main[data-view=chat][data-notes=open]{grid-template-columns:minmax(0,1fr) minmax(220px,22vw)}
+main[data-view=chat] #notes{display:none}
+main[data-view=chat][data-notes=open] #notes{display:block}
+main[data-view=chat]>.center,main[data-view=chat]>#notes{border-radius:0;border:0}
+main[data-view=chat]>#notes{border-inline-start:1px solid var(--line);padding:18px;background:var(--margin)}
+.center .top{background:var(--panel);padding:0;border-bottom:0}
+.room-head,.room-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 3%;border-bottom:1px solid var(--line)}
+.room-tools{padding-block:7px;gap:6px}
+.room-who{min-width:0;flex:1}
+.room-who h1{font-size:17px;overflow-wrap:anywhere}
+.room-who small{display:block;font-size:11px;color:var(--link)}
+#roomAvatar{width:42px;height:42px;border-radius:50%;flex:0 0 42px;display:grid;place-items:center;background:var(--soft);color:var(--link);font-weight:650}
+html[data-theme=studio] #roomAvatar{background:#cee9e3;color:#106555}
+.room-head button,.room-tools button,.room-tools .follow{border:1px solid var(--line);padding:7px 10px;border-radius:6px;font-size:13px}
+.room-tools button,.room-tools .follow{background:var(--margin)}
+.room-tools [aria-expanded=true]{background:var(--soft);color:var(--link)}
+.scroll{padding:6px max(2%,calc((100% - 1080px)/2)) 32px;background:var(--canvas);overscroll-behavior:contain;scrollbar-color:var(--line) transparent}
+#older{margin:8px 0 0}
+#messages>.day{display:block;text-align:left;color:var(--muted);font-size:12px;font-weight:650;padding:10px 0 4px;margin:8px 0 0}
+#messages>.day::before,#messages>.day::after{content:none}
+#messages>.entry{display:grid;grid-template-columns:126px minmax(0,1fr) 200px;gap:15px;align-items:start;background:var(--panel);border-bottom:1px solid var(--line);padding:17px}
+#messages>.entry:has(.marked){background:var(--mark-bg)}
+.entry .entry-by{display:grid;gap:2px;border-left:3px solid var(--author-line,var(--focus));padding:0 0 0 11px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.entry.own .entry-by{border-color:var(--mine-line,var(--mark-line))}
+.entry .entry-by strong{font-size:14px;font-weight:650;color:var(--link)}
+.entry.own .entry-by strong{color:var(--mine-name,var(--active-ink))}
+#messages .entry .bubble{display:block;width:100%;max-width:none;min-width:0;margin:0;padding:0;background:transparent;border:0;border-radius:0;font-size:15px;line-height:1.55}
+.entry .margin{min-width:0;border-left:1px solid var(--line);padding:0 0 0 13px;align-self:start}
+.entry .annotation,.entry .actions button,.entry .entry-kind{font:12px/1.25 "Segoe UI",Arial,sans-serif;border-radius:6px}
+.entry .entry-kind{display:inline-block;background:var(--chip,var(--soft));color:var(--muted);padding:4px 7px}
+.entry .annotation{padding:7px 8px;margin:7px 0 0;background:var(--margin);border-left:3px solid var(--author-line,var(--mark-line));line-height:1.45}
+.entry .actions{gap:5px;margin-top:7px}
+.entry .actions button{background:var(--panel);color:var(--pencil);border:1px solid var(--line);padding:4px 7px;text-align:left}
+.entry .actions button:hover{background:var(--soft)}
 .entry .annotation-form textarea{min-height:68px}
 .entry .annotation-form button{padding:3px 5px;font-size:11px;margin:0 3px 3px 0}
-.quoted{min-width:0}
-#notes h2{font-size:20px;margin-bottom:12px}
-#notes textarea{background:var(--reading);padding:8px;border:1px solid var(--line);border-radius:6px}
-@media(max-width:1100px){main{width:calc(100% - 24px);gap:10px}.center .top{padding-inline:12px}#messages>.entry{grid-template-columns:minmax(0,1fr) minmax(95px,28%);gap:3px 8px;padding:8px 10px}.entry .entry-by{grid-column:1;grid-row:1;padding:0;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline}.entry .bubble{grid-column:1;grid-row:2}.entry .margin{grid-column:2;grid-row:1 / span 2}}
-@media(max-width:820px){main{display:flex;width:calc(100% - 24px);height:auto;margin:12px auto;min-height:0}.center{height:64dvh;min-height:300px}main>aside{padding-block:12px}#contacts{display:flex;overflow:auto}#contacts:has(>.contact){padding:3px}#contacts button{width:auto;flex:none;max-width:min(260px,80vw)}}
-@media(max-width:480px){#messages>.entry{grid-template-columns:minmax(0,1fr);gap:3px}.entry .margin{grid-column:1;grid-row:3;border:0;padding-left:4px}.entry .actions button{padding-block:4px}.bar{justify-content:flex-start}}
+.entry .chat-gif{width:min(305px,100%);max-height:400px;object-fit:contain;border-radius:7px}
+.entry .quoted{margin-bottom:10px}
+#notes h2{font-size:17px}
+#notes textarea{background:var(--panel);padding:8px;border:1px solid var(--line);border-radius:8px}
+@media(max-width:1050px){#messages>.entry{grid-template-columns:minmax(0,1fr) 165px;gap:9px 13px;padding:13px}.entry .entry-by{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;grid-column:1;grid-row:1}.entry .bubble{grid-column:1;grid-row:2}.entry .margin{grid-column:2;grid-row:1 / span 2}}
+@media(max-width:720px){header{height:56px;gap:6px}header strong{font-size:17px}main[data-view=contacts]{margin-top:18px}.contact-bookbar h1{font-size:26px}main[data-view=contacts] .contact{grid-template-columns:34px minmax(0,1fr) auto 15px;gap:10px;min-height:58px;padding:11px 12px}.contact .avatar{width:34px;height:34px}.contact .contact-meta{display:none}.contact .contact-badge{grid-column:3}.contact .contact-arrow{grid-column:4}
+main[data-view=chat],main[data-view=chat][data-notes=open]{display:grid;height:calc(100dvh - 56px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+main[data-view=chat][data-notes=open]{grid-template-rows:minmax(0,1fr) minmax(0,34dvh)}
+main[data-view=chat]>.center{height:auto;min-height:0}
+main[data-view=chat][data-notes=open]>#notes{border-inline-start:0;border-top:1px solid var(--line)}
+.room-head,.room-tools{gap:6px;padding:7px 9px}#roomAvatar{width:34px;height:34px;flex-basis:34px}.room-who h1{font-size:14px}}
+@media(max-width:560px){.scroll{padding-inline:6px}#messages>.entry{grid-template-columns:minmax(0,1fr) 104px;gap:7px;padding:12px 8px}.entry .margin{padding-left:6px}.entry .entry-kind,.entry .actions button{font-size:11px;padding:4px 5px}.entry .entry-by{font-size:11px;padding-left:5px}.entry .entry-by strong{font-size:13px}.entry .bubble{font-size:14px}}
 }
-</style><header><span class="mark" aria-hidden="true" data-identity="reply-notes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" rx="8" fill="#315b47"/><path d="M15 13h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z" fill="#a8c2a7"/><path d="M8 7h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" fill="#fff"/><path d="M10 11h7m-7 3h5" stroke="#315b47" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>WhatsApp 2</strong><small id="mode">Private workspace</small><button id="logout" hidden>Sign out</button><label class="theme-control"><span>Theme</span><select id="themeChoice" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option><option value="slate">Slate</option><option value="plum">Plum</option><option value="studio">Studio</option></select></label></header><section class="cloud-login" id="login" hidden><h1>Sign in to WhatsApp 2</h1><p>Use your workspace account. Your chat is not public.</p><form id="loginForm" class="stack"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="username"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button class="primary">Sign in</button><small id="loginStatus" role="status"></small></form><a href="?demo=1">Open demo with fictional messages</a></section><main id="workspace" hidden><aside aria-label="Chats"><h2>Contacts</h2><label for="filter">Search chats</label><input id="filter" placeholder="Name or tag" type="search"><div id="contacts" class="stack" style="margin-top:8px"></div><div class="line"></div><form id="importForm" class="stack"><label for="chatName">Add a WhatsApp chat</label><input id="chatName" required maxlength="300" placeholder="Exact name or number"><button class="primary">Import chat</button><small id="importState" role="status"></small></form></aside><section class="center" aria-label="Conversation"><div class="top"><div class="bar"><h1 id="title">Conversation</h1><label class="follow"><input type="checkbox" id="follow" checked> Auto-scroll</label><button id="pdf" hidden title="Print or save this conversation as PDF">Save PDF</button></div><small id="syncState">Select a chat on the left.</small></div><div class="scroll" id="scroll" tabindex="0" aria-label="Message history"><button id="older" hidden>Load earlier messages</button><div id="messages"></div><div id="messageEnd" aria-hidden="true"></div></div><button id="jumpNew" class="jump-new" hidden type="button"></button></section><section id="notes"><span class="notes-kicker">In the margins</span><h2>Notes and tags</h2><p id="emptyNotes" class="muted">Select a chat to add a note.</p><form id="noteForm" class="note-form" hidden><label for="noteText">Notes</label><textarea id="noteText" maxlength="16000" placeholder="What should you remember?"></textarea><label for="tagText">Tags, separated by commas</label><input id="tagText" maxlength="1500" placeholder="meeting, agreed"><div id="tagList"></div><button>Save</button><small id="saveState" role="status"></small></form><button id="watch" hidden style="margin-top:12px"></button></section></main><section class="print-sheet" id="printSheet"></section><script>
+</style><header><span class="mark" aria-hidden="true" data-identity="reply-notes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" rx="8" fill="#315b47"/><path d="M15 13h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z" fill="#a8c2a7"/><path d="M8 7h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" fill="#fff"/><path d="M10 11h7m-7 3h5" stroke="#315b47" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>WhatsApp 2</strong><small id="mode">Private workspace</small><button id="logout" hidden>Sign out</button><label class="theme-control"><span>Theme</span><select id="themeChoice" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option><option value="slate">Slate</option><option value="plum">Plum</option><option value="studio">Studio</option></select></label></header><section class="cloud-login" id="login" hidden><h1>Sign in to WhatsApp 2</h1><p>Use your workspace account. Your chat is not public.</p><form id="loginForm" class="stack"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="username"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button class="primary">Sign in</button><small id="loginStatus" role="status"></small></form><a href="?demo=1">Open demo with fictional messages</a></section><main data-view="contacts" id="workspace" hidden><aside aria-label="Chats"><div class="contact-bookbar"><div><h1>Contacts</h1><small>Open a conversation</small></div><label for="filter">Search chats</label><input id="filter" aria-label="Search chats" placeholder="Search by name or tag" type="search"></div><div id="contacts" class="stack" style="margin-top:8px"></div><div class="line"></div><form id="importForm" class="stack"><label for="chatName">Add a WhatsApp chat</label><input id="chatName" required maxlength="300" placeholder="Exact name or number"><button class="primary">Import chat</button><small id="importState" role="status"></small></form></aside><section class="center" aria-label="Conversation"><div class="top"><div class="room-head"><button id="backContacts" type="button">← Contacts</button><span id="roomAvatar" aria-hidden="true"></span><div class="room-who"><h1 id="title" tabindex="-1">Conversation</h1><small id="syncState" role="status"></small></div></div><div class="room-tools"><button id="showNotes" type="button" aria-expanded="false" aria-controls="notes">Notes &amp; tags</button><label class="follow"><input type="checkbox" id="follow" checked> Auto-scroll</label><button id="pdf" hidden title="Print or save this conversation as PDF">Save PDF</button></div></div><div class="scroll" id="scroll" tabindex="0" aria-label="Message history"><button id="older" hidden>Load earlier messages</button><div id="messages"></div><div id="messageEnd" aria-hidden="true"></div></div><button id="jumpNew" class="jump-new" hidden type="button"></button></section><section id="notes"><span class="notes-kicker">In the margins</span><h2>Notes and tags</h2><p id="emptyNotes" class="muted">Select a chat to add a note.</p><form id="noteForm" class="note-form" hidden><label for="noteText">Notes</label><textarea id="noteText" maxlength="16000" placeholder="What should you remember?"></textarea><label for="tagText">Tags, separated by commas</label><input id="tagText" maxlength="1500" placeholder="meeting, agreed"><div id="tagList"></div><button>Save</button><small id="saveState" role="status"></small></form><button id="watch" hidden style="margin-top:12px"></button></section></main><section class="print-sheet" id="printSheet"></section><script>
 const $=id=>document.getElementById(id), labels={1:'Photo',2:'Video',3:'Voice message',4:'Contact',5:'Location',8:'Document',15:'Sticker'};
 const followKey="wa2.follow."+location.pathname;
 try{$("follow").checked=localStorage.getItem(followKey)!=="0";}catch(_){}
@@ -292,7 +327,7 @@ $('loginForm').onsubmit=async e=>{e.preventDefault();$('loginStatus').textConten
 $('loginPassword').value='';try{if(!key)throw Error('Sign-in is not configured yet.');storeSession(await auth('token?grant_type=password',{email,password}));logged(true);await openWorkspace();}catch(err){$('loginStatus').textContent=err.message;}};
 $('logout').onclick=async()=>{try{await req('/auth/v1/logout','POST',{});}catch(_){}finally{storeSession(null);location.reload();}};
 
-function contacts(){const q=$('filter').value.trim().toLocaleLowerCase();$('contacts').replaceChildren();for(const c of list.filter(c=>(c.name+' '+c.tags).toLocaleLowerCase().includes(q))){const b=document.createElement('button');b.className='contact';const av=document.createElement("span");av.className="avatar";av.textContent=c.name.slice(0,1).toUpperCase();const n=document.createElement("span");n.textContent=c.name;b.append(av,n);if(counts[c.id]){const badge=document.createElement('span');badge.className='contact-badge';badge.textContent=counts[c.id]>99?'99+':counts[c.id];badge.setAttribute('aria-label',counts[c.id]+' new messages');b.append(badge);}b.setAttribute('aria-current',String(c.id===active));b.onclick=()=>select(c.id);$('contacts').append(b);}if(!$('contacts').children.length)$('contacts').textContent=q?'No matches':'No chats yet';}
+function contacts(){const q=$('filter').value.trim().toLocaleLowerCase();$('contacts').replaceChildren();for(const c of list.filter(c=>(c.name+' '+c.tags).toLocaleLowerCase().includes(q))){const b=document.createElement('button');b.className='contact';const av=document.createElement("span");av.className="avatar";av.textContent=c.name.slice(0,1).toUpperCase();const n=document.createElement("span");n.textContent=c.name;const detail=document.createElement('span');detail.className='contact-meta';detail.textContent=c.tags||'WhatsApp';b.append(av,n,detail);if(counts[c.id]){const badge=document.createElement('span');badge.className='contact-badge';badge.textContent=counts[c.id]>99?'99+':counts[c.id];badge.setAttribute('aria-label',counts[c.id]+' new messages');b.append(badge);}const arrow=document.createElement('span');arrow.className='contact-arrow';arrow.textContent='›';arrow.setAttribute('aria-hidden','true');b.append(arrow);b.setAttribute('aria-current',String(c.id===active));b.onclick=()=>select(c.id);$('contacts').append(b);}if(!$('contacts').children.length)$('contacts').textContent=q?'No matches':'No chats yet';}
 async function load(){const d=await api('chats');list=d.chats;demo=d.demo;$('mode').textContent=demo?'Demo · fictional data':'Private Supabase workspace';$('importForm').hidden=true;contacts();}
 function tags(){const t=$('tagList');t.replaceChildren();for(const v of [...new Set($('tagText').value.split(',').map(x=>x.trim()).filter(Boolean))]){const el=document.createElement('span');el.className='tag';el.textContent=v;t.append(el);}}
 function time(ts,opts){return ts==null?'':new Date(ts*1000).toLocaleString('en',opts);}
@@ -341,7 +376,7 @@ function hiddenPreviews(records){
 }
 function draw(keepDraft=false){const m=$('messages');const items=document.createDocumentFragment();let prev=null;const hidden=hiddenPreviews(rows);for(const r of chronological(rows)){if(hidden.has(r.id)||!displayable(r))continue;const d=time(r.ts,{day:'numeric',month:'long',year:'numeric'});if(d&&d!==prev){const day=document.createElement('div');day.className='day';day.dataset.day=d;day.textContent=d;items.append(day);prev=d;}const b=document.createElement('article');b.className='bubble'+(r.me?' mine':'')+(r.highlight?' marked':'');if(r.kind===4)b.append(sharedContactCard(r));else if(!r.media&&!r.media_pending)appendLinkedText(b,r.body||('['+(labels[r.kind]||'Non-text message')+']'));
 const ext=extras(r);const previewReactions=rows.filter(x=>hidden.has(x.id)&&x.duplicate_of===r.id).flatMap(x=>x.reactions||[]);if(previewReactions.length)ext.reactions=[...new Set([...(ext.reactions||[]),...previewReactions])];const entry=document.createElement('div');entry.className='entry'+(r.me?' own':'');entry.dataset.mid=r.id;
-const margin=document.createElement('div');margin.className='margin';
+const margin=document.createElement('div');margin.className='margin';const kind=document.createElement('span');kind.className='entry-kind';kind.textContent=r.kind===11?'GIF':labels[r.kind]||'Message';margin.append(kind);
 if(ext.media){const motion=ext.media.kind==='video',img=document.createElement(motion?'video':'img');
 const label=ext.media.label||'GIF animation';img.className='chat-gif';img.src=ext.media.url;img.setAttribute('aria-label',label);
 if(motion){img.muted=true;img.autoplay=true;img.loop=true;img.playsInline=true;img.preload='metadata';img.controls=true;b.append(img);}
@@ -377,8 +412,20 @@ for(const next of [...items.children]){
 }
 for(const n of [...m.childNodes])if(!keep.has(n))n.remove();
 if(!m.children.length)m.textContent='No messages in this chat yet.';$('older').hidden=!more;}
-function header(){if(!chat)return;$('title').textContent=chat.name;$('syncState').textContent=demo?'Demo chat':(chat.error||(!chat.watched?'Sync paused':(chat.synced?'Checked at '+time(chat.synced,{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Waiting for sync')));$('watch').hidden=true;$('pdf').hidden=false;$('watch').textContent=chat.watched?'Pause sync':'Resume sync';}
-async function select(i){active=i;historyAnchor=null;stickEnd=false;contacts();$('saveState').textContent='';$('noteForm').hidden=true;try{const d=await api('chat/'+i+'?latest=100');if(active!==i)return;chat=d.chat;rows=d.messages;more=d.more;header();draw();clearActiveBadge();$('scroll').scrollTop=$('scroll').scrollHeight;if($('follow').checked)queueEnd(true);$('noteText').value=chat.notes;$('tagText').value=chat.tags;tags();$('emptyNotes').hidden=true;$('noteForm').hidden=false;}catch(e){if(active===i)$('syncState').textContent=e.message;}}
+function header(){if(!chat)return;$('title').textContent=chat.name;$('roomAvatar').textContent=chat.name.slice(0,1).toUpperCase();$('syncState').textContent=demo?'Demo chat':(chat.error||(!chat.watched?'Sync paused':(chat.synced?'Checked at '+time(chat.synced,{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'Waiting for sync')));$('watch').hidden=true;$('pdf').hidden=false;$('watch').textContent=chat.watched?'Pause sync':'Resume sync';}
+const workspace=document.querySelector('main');
+function notesPanel(open){workspace.dataset.notes=open?'open':'closed';$('showNotes').setAttribute('aria-expanded',String(open));}
+$('showNotes').onclick=()=>notesPanel(workspace.dataset.notes!=='open');
+$('backContacts').onclick=()=>{
+ active=null;chat=null;rows=[];historyAnchor=null;stickEnd=false;cancelAnimationFrame(endFrame);unseenCount=0;renderNew();
+ workspace.dataset.view='contacts';notesPanel(false);history.replaceState(null,'',location.pathname+location.search);
+ contacts();$('filter').focus();refreshBadges().catch(()=>{});
+};
+async function select(i){active=i;workspace.dataset.view='chat';notesPanel(false);
+history.replaceState(null,'',location.pathname+location.search+'#'+i);
+$('title').textContent=list.find(c=>c.id===i)?.name||'Conversation';
+$('roomAvatar').textContent=$('title').textContent.slice(0,1).toUpperCase();
+$('syncState').textContent='Loading conversation…';$('pdf').hidden=true;$('messages').textContent='';$('older').hidden=true;$('title').focus({preventScroll:true});historyAnchor=null;stickEnd=false;contacts();$('saveState').textContent='';$('noteForm').hidden=true;try{const d=await api('chat/'+i+'?latest=100');if(active!==i)return;chat=d.chat;rows=d.messages;more=d.more;header();draw();clearActiveBadge();$('scroll').scrollTop=$('scroll').scrollHeight;if($('follow').checked)queueEnd(true);$('noteText').value=chat.notes;$('tagText').value=chat.tags;tags();$('emptyNotes').hidden=true;$('noteForm').hidden=false;}catch(e){if(active===i)$('syncState').textContent=e.message;}}
 $('older').onclick=async()=>{
  const i=active,sc=$('scroll'),height=sc.scrollHeight,pos=sc.scrollTop;
  if(!rows.length)return;
@@ -467,7 +514,7 @@ if(visualChange){const s=$('scroll'),pos=s.scrollTop;draw(true);s.scrollTop=pos;
 setInterval(()=>{if(!document.hidden)refresh();},1800);
 setInterval(()=>{if(!document.hidden)refreshBadges().catch(()=>{});},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();refreshBadges().catch(()=>{});}});
-async function openWorkspace(){await load();if(list.length){const requested=Number(location.hash.slice(1));await select(list.some(c=>c.id===requested)?requested:list[0].id);}}
+async function openWorkspace(){await load();const requested=Number(location.hash.slice(1));if(list.some(c=>c.id===requested))await select(requested);else await refreshBadges();}
 logged(Boolean(session));
 if(synthetic){
   const readingRoomDialogue=["Rain check? Looking at the sky, I think the terrace is out.", "Definitely. I know a place by the station that stays open late.", "The one with the long wooden table?", "That's the one. I'll ask if we can get the end by the window.", "Perfect. I'll bring the prints in a folder this time.", "Good call. The blue one got a little bent last week.", "I reprinted it. Slightly warmer this time.", "Can we put the two versions next to each other?", "Yep. I'll bring both.", "Should I bring tape?", "If you have the paper kind, yes.", "Found some in the kitchen drawer.", "Nice. Also, I think the smaller frame will work better.", "Agreed. Let's keep the big one for the hallway.", "Are we still bringing the old map?", "Just the detail with the street names. The rest can wait.", "Okay. I'll mark the corner we talked about.", "What time are you leaving?", "Around two thirty. I'll message when I'm on the train.", "No rush. I'm there early to get a table.", "Could you check if they still have the little lemon cakes?", "I was going to ask anyway.", "This is why we get along.", "Just got here. Two cakes left. Safely acquired.", "Excellent. Save me the one with more icing.", "I'm not negotiating that in writing.", "Fair. I'm five minutes away.", "I'll leave the folder space clear.", "I'm outside, by the flower stall.", "I can see you. Look up."];
