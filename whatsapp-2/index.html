@@ -233,7 +233,8 @@ function contacts(){const q=$('filter').value.trim().toLocaleLowerCase();$('cont
 async function load(){const d=await api('chats');list=d.chats;demo=d.demo;$('mode').textContent=demo?'Demo · fictional data':'Private Supabase workspace';$('importForm').hidden=true;contacts();}
 function tags(){const t=$('tagList');t.replaceChildren();for(const v of [...new Set($('tagText').value.split(',').map(x=>x.trim()).filter(Boolean))]){const el=document.createElement('span');el.className='tag';el.textContent=v;t.append(el);}}
 function time(ts,opts){return ts==null?'':new Date(ts*1000).toLocaleString('en',opts);}
-function draw(keepDraft=false){const m=$('messages');const items=document.createDocumentFragment();let prev=null;for(const r of rows){const d=time(r.ts,{day:'numeric',month:'long',year:'numeric'});if(d&&d!==prev){const day=document.createElement('div');day.className='day';day.dataset.day=d;day.textContent=d;items.append(day);prev=d;}const b=document.createElement('article');b.className='bubble'+(r.me?' mine':'')+(r.highlight?' marked':'');b.textContent=(!r.media&&!r.media_pending)?(r.body||('['+(labels[r.kind]||'Non-text message')+']')):'';
+function chronological(records){const stamp=r=>r.ts!=null&&Number.isFinite(Number(r.ts))?Number(r.ts):-Infinity;return [...records].sort((a,b)=>(stamp(a)-stamp(b))||a.id-b.id);}
+function draw(keepDraft=false){const m=$('messages');const items=document.createDocumentFragment();let prev=null;for(const r of chronological(rows)){const d=time(r.ts,{day:'numeric',month:'long',year:'numeric'});if(d&&d!==prev){const day=document.createElement('div');day.className='day';day.dataset.day=d;day.textContent=d;items.append(day);prev=d;}const b=document.createElement('article');b.className='bubble'+(r.me?' mine':'')+(r.highlight?' marked':'');b.textContent=(!r.media&&!r.media_pending)?(r.body||('['+(labels[r.kind]||'Non-text message')+']')):'';
 const ext=extras(r), entry=document.createElement('div');entry.className='entry'+(r.me?' own':'');entry.dataset.mid=r.id;
 const margin=document.createElement('div');margin.className='margin';
 if(ext.media){const motion=ext.media.kind==='video',img=document.createElement(motion?'video':'img');
@@ -295,7 +296,7 @@ try{
  if(page.chat.tags)el('p','Tags: '+page.chat.tags,meta);
  if(page.chat.notes)el('p','Chat notes: '+page.chat.notes,meta).style.whiteSpace='pre-wrap';
  let day=null;
- for(const messages of pages.reverse())for(const r of messages){
+ for(const r of chronological(pages.flat())){
   const d=time(r.ts,{day:'numeric',month:'long',year:'numeric'});if(d&&d!==day){el('h2',d);day=d;}
   const a=el('article','');if(r.highlight)a.className='marked';
   el('b',(r.me?'Me':page.chat.name)+' · '+time(r.ts,{hour:'2-digit',minute:'2-digit'}),a);
