@@ -25,3 +25,9 @@ principles, not its brand, assets or templates.
 Preserve media, replies, reactions, notes, tags and highlights.
 Keep English controls, and don't rewrite actual chat content. Preserve
 smooth Auto-scroll and incoming-only badges; do not reset reading position.
+
+## alternate palettes
+System follows the OS. Light and Dark use the default paper-and-forest colors.
+Sepia is warm parchment with an ink-brown accent. Slate is cool blue-charcoal
+with a blue accent. Plum is lilac paper with a violet accent. Keep the same
+surface hierarchy and interactions in every palette.
