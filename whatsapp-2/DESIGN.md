@@ -22,3 +22,13 @@ chat content. Follow new messages smoothly when Auto-scroll is on. When off,
 preserve reading position; badge counts include only incoming messages.
 Preserve reactions, replies, highlights, notes, tags and media captions.
 Published demo data is fictional; live workspaces require private sign-in.
+
+## Identity and hierarchy
+Use two overlapping conversation shapes for the original mark: the front
+bubble carries text; the rear bubble represents notes layered on a chat.
+Use the same artwork in browser tabs. Native SF on Apple systems and Segoe UI
+on Windows keep text sharp without fetching fonts from a third party.
+Thin borders and one deliberate accent take inspiration from the
+[Linear design analysis](https://getdesign.md/linear.app/design-md), without
+using its artwork or copying its page. Reserve the indigo edge for the
+selected contact, and keep normal contacts readable on neutral surfaces.
