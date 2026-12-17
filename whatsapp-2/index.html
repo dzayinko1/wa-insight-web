@@ -28,6 +28,9 @@ button:hover,.contact:hover{background:var(--hover)}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.scroll:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .primary,.jump-new,.contact-badge,.mark{background:var(--accent);color:#fff;border-color:var(--accent)}
 .primary:hover,.jump-new:hover{background:#5945be;color:#fff}
+aside .contact[aria-current=false]{background:var(--panel);color:var(--ink);border-color:transparent}
+aside .contact[aria-current=false]:hover{background:var(--hover)}
+aside .contact[aria-current=true]{background:var(--soft);color:var(--link);border-color:var(--line)}
 .contact[aria-current=true],.avatar,.tag,.quoted,.annotation{background:var(--soft);color:var(--link);border-color:var(--line)}
 .quoted,.annotation{border-left-color:var(--focus)}
 .quoted strong,.actions button,.cloud-login a{color:var(--link)}
