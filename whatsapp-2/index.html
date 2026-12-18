@@ -204,7 +204,8 @@ main[data-view=chat][data-notes=open]>#notes{border-inline-start:0;border-top:1p
 @media(max-width:560px){.scroll{padding-inline:6px}#messages>.entry{grid-template-columns:minmax(0,1fr) 104px;gap:7px;padding:12px 8px}.entry .margin{padding-left:6px}.entry .entry-kind,.entry .actions button{font-size:11px;padding:4px 5px}.entry .entry-by{font-size:11px;padding-left:5px}.entry .entry-by strong{font-size:13px}.entry .bubble{font-size:14px}}
 }
 .entry .chat-sticker{width:min(156px,100%);height:auto;max-height:156px;object-fit:contain;object-position:left center;background:transparent;border-radius:0}
-</style><header><span class="mark" aria-hidden="true" data-identity="reply-notes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" rx="8" fill="#315b47"/><path d="M15 13h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z" fill="#a8c2a7"/><path d="M8 7h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" fill="#fff"/><path d="M10 11h7m-7 3h5" stroke="#315b47" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>WhatsApp 2</strong><small id="mode">Private workspace</small><button id="logout" hidden>Sign out</button><label class="theme-control"><span>Theme</span><select id="themeChoice" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option><option value="slate">Slate</option><option value="plum">Plum</option><option value="studio">Studio</option></select></label></header><section class="cloud-login" id="login" hidden><h1>Sign in to WhatsApp 2</h1><p>Use your workspace account. Your chat is not public.</p><form id="loginForm" class="stack"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="username"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button class="primary">Sign in</button><small id="loginStatus" role="status"></small></form><a href="?demo=1">Open demo with fictional messages</a></section><main data-view="contacts" id="workspace" hidden><aside aria-label="Chats"><div class="contact-bookbar"><div><h1>Contacts</h1><small>Open a conversation</small></div><label for="filter">Search chats</label><input id="filter" aria-label="Search chats" placeholder="Search by name or tag" type="search"></div><div id="contacts" class="stack" style="margin-top:8px"></div><div class="line"></div><form id="importForm" class="stack"><label for="chatName">Add a WhatsApp chat</label><input id="chatName" required maxlength="300" placeholder="Exact name or number"><button class="primary">Import chat</button><small id="importState" role="status"></small></form></aside><section class="center" aria-label="Conversation"><div class="top"><div class="room-head"><button id="backContacts" type="button">← Contacts</button><span id="roomAvatar" aria-hidden="true"></span><div class="room-who"><h1 id="title" tabindex="-1">Conversation</h1><small id="syncState" role="status"></small></div></div><div class="room-tools"><button id="showNotes" type="button" aria-expanded="false" aria-controls="notes">Notes &amp; tags</button><label class="follow"><input type="checkbox" id="follow" checked> Auto-scroll</label><button id="pdf" hidden title="Print or save this conversation as PDF">Save PDF</button></div></div><div class="scroll" id="scroll" tabindex="0" aria-label="Message history"><button id="older" hidden>Load earlier messages</button><div id="messages"></div><div id="messageEnd" aria-hidden="true"></div></div><button id="jumpNew" class="jump-new" hidden type="button"></button></section><section id="notes"><span class="notes-kicker">In the margins</span><h2>Notes and tags</h2><p id="emptyNotes" class="muted">Select a chat to add a note.</p><form id="noteForm" class="note-form" hidden><label for="noteText">Notes</label><textarea id="noteText" maxlength="16000" placeholder="What should you remember?"></textarea><label for="tagText">Tags, separated by commas</label><input id="tagText" maxlength="1500" placeholder="meeting, agreed"><div id="tagList"></div><button>Save</button><small id="saveState" role="status"></small></form><button id="watch" hidden style="margin-top:12px"></button></section></main><section class="print-sheet" id="printSheet"></section><script>
+.team-workspace{max-width:1180px;margin:0 auto;padding:22px clamp(14px,4vw,42px);width:100%}.team-workspace[hidden]{display:none}.team-heading{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}.team-heading h1{font:normal clamp(25px,4vw,40px) Georgia,serif;margin:9px 0}.team-heading nav{display:flex;gap:8px;flex-wrap:wrap}.team-heading nav button,.team-pill,.team-grid button{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:transparent;color:inherit}.team-workspace button[aria-current=page]{outline:2px solid currentColor;outline-offset:-2px}.team-grid{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2.6fr);gap:18px}.team-grid>section,.team-grid>article{padding:16px;border:1px solid var(--line);border-radius:12px;min-width:0}.team-grid h2{font:normal 26px Georgia,serif;margin:0 0 16px}.team-group{letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin:16px 0 6px}.team-grid button{width:100%;text-align:left;margin-bottom:6px}.team-grid small{display:block;font-size:12px;margin-top:4px}.team-message{display:grid;grid-template-columns:minmax(110px,26%) 1fr;gap:12px;border-top:1px solid var(--line);padding:14px 0}.team-message p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.team-subtitle,#teamStatus{font-size:13px}@media(max-width:650px){.team-grid,.team-message{grid-template-columns:1fr}}
+</style><header><span class="mark" aria-hidden="true" data-identity="reply-notes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="0" y="0" width="32" height="32" rx="8" fill="#315b47"/><path d="M15 13h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z" fill="#a8c2a7"/><path d="M8 7h11a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-6l-4 3v-3H8a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" fill="#fff"/><path d="M10 11h7m-7 3h5" stroke="#315b47" stroke-width="1.35" stroke-linecap="round"/></svg></span><strong>WhatsApp 2</strong><small id="mode">Private workspace</small><button id="teamSwitch" type="button" hidden>Team</button><button id="logout" hidden>Sign out</button><label class="theme-control"><span>Theme</span><select id="themeChoice" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="sepia">Sepia</option><option value="slate">Slate</option><option value="plum">Plum</option><option value="studio">Studio</option></select></label></header><section id="teamWorkspace" class="team-workspace" hidden><div class="team-heading"><span class="team-group">TEAM WORKSPACE</span><h1 id="teamIdentity">Your workspace</h1><nav id="teamMenu" aria-label="Department navigation"></nav><p id="teamStatus" role="status"></p></div><div class="team-grid"><section id="teamContacts" aria-label="Team contacts"></section><article id="teamThread" aria-label="Conversation"></article></div></section><section class="cloud-login" id="login" hidden><h1>Sign in to WhatsApp 2</h1><p>Use your workspace account. Your chat is not public.</p><form id="loginForm" class="stack"><label for="loginEmail">Email</label><input id="loginEmail" type="email" required autocomplete="username"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"><button class="primary">Sign in</button><small id="loginStatus" role="status"></small></form><a href="?demo=1">Open demo with fictional messages</a></section><main data-view="contacts" id="workspace" hidden><aside aria-label="Chats"><div class="contact-bookbar"><div><h1>Contacts</h1><small>Open a conversation</small></div><label for="filter">Search chats</label><input id="filter" aria-label="Search chats" placeholder="Search by name or tag" type="search"></div><div id="contacts" class="stack" style="margin-top:8px"></div><div class="line"></div><form id="importForm" class="stack"><label for="chatName">Add a WhatsApp chat</label><input id="chatName" required maxlength="300" placeholder="Exact name or number"><button class="primary">Import chat</button><small id="importState" role="status"></small></form></aside><section class="center" aria-label="Conversation"><div class="top"><div class="room-head"><button id="backContacts" type="button">← Contacts</button><span id="roomAvatar" aria-hidden="true"></span><div class="room-who"><h1 id="title" tabindex="-1">Conversation</h1><small id="syncState" role="status"></small></div></div><div class="room-tools"><button id="showNotes" type="button" aria-expanded="false" aria-controls="notes">Notes &amp; tags</button><label class="follow"><input type="checkbox" id="follow" checked> Auto-scroll</label><button id="pdf" hidden title="Print or save this conversation as PDF">Save PDF</button></div></div><div class="scroll" id="scroll" tabindex="0" aria-label="Message history"><button id="older" hidden>Load earlier messages</button><div id="messages"></div><div id="messageEnd" aria-hidden="true"></div></div><button id="jumpNew" class="jump-new" hidden type="button"></button></section><section id="notes"><span class="notes-kicker">In the margins</span><h2>Notes and tags</h2><p id="emptyNotes" class="muted">Select a chat to add a note.</p><form id="noteForm" class="note-form" hidden><label for="noteText">Notes</label><textarea id="noteText" maxlength="16000" placeholder="What should you remember?"></textarea><label for="tagText">Tags, separated by commas</label><input id="tagText" maxlength="1500" placeholder="meeting, agreed"><div id="tagList"></div><button>Save</button><small id="saveState" role="status"></small></form><button id="watch" hidden style="margin-top:12px"></button></section></main><section class="print-sheet" id="printSheet"></section><script>
 const $=id=>document.getElementById(id), labels={1:'Photo',2:'Video',3:'Voice message',4:'Contact',5:'Location',8:'Document',15:'Sticker'};
 const followKey="wa2.follow."+location.pathname;
 try{$("follow").checked=localStorage.getItem(followKey)!=="0";}catch(_){}
@@ -258,7 +259,7 @@ $("jumpNew").onclick=()=>{const old=$("follow").checked;if(!old){const sc=$("scr
 $("scroll").addEventListener("scroll",()=>{const sc=$("scroll");if(unseenCount&&sc.scrollHeight-sc.scrollTop-sc.clientHeight<=4)clearActiveBadge();},{passive:true});
 async function refreshBadges(){
  if(!list.length)return;
- const after=list.slice(0,50).map(c=>c.id+":"+(marks()[c.id]??"-")).join(",");
+ if(!$('teamWorkspace').hidden)return; const after=list.slice(0,50).map(c=>c.id+":"+(marks()[c.id]??"-")).join(",");
  const payload=await api("counts?after="+after);let changed=false,save=false;
  for(const c of payload.counts){if(marks()[c.id]===undefined){marks()[c.id]=c.last;save=true;}
  if((counts[c.id]??0)!==c.count){counts[c.id]=c.count;changed=true;}}
@@ -276,7 +277,7 @@ if(!synthetic){try{session=JSON.parse(sessionStorage.getItem('wa2.session')||'nu
 const exampleChat={id:-1,name:'Maya Chen',notes:'Bring both prints. Compare the warmer version by the window.',tags:'prints, Thursday',synced:null};
 const seed=[{id:1,me:0,kind:0,body:'Could we move our meeting to Thursday?',reactions:['👍'],ts:1734446000},{id:2,me:1,kind:0,body:'Thursday at 3 works for me.',ts:1734446100,quote:{id:1,me:false,kind:0,snippet:'Could we move our meeting to Thursday?'}},{id:3,me:0,kind:11,body:'Great, see you then!',ts:1734446200,reactions:['❤️','😂'],media:{url:fixture,kind:'image',label:'GIF animation'}}];
 function storeSession(s){session=s;if(s)sessionStorage.setItem('wa2.session',JSON.stringify(s));else sessionStorage.removeItem('wa2.session');signed.clear();}
-function logged(on){$('login').hidden=on||synthetic;$('workspace').hidden=!on&&!synthetic;$('logout').hidden=!on||synthetic;}
+function logged(on){if(!on){$('teamWorkspace').hidden=true;$('teamSwitch').hidden=true;}$('login').hidden=on||synthetic;$('workspace').hidden=!on&&!synthetic;$('logout').hidden=!on||synthetic;}
 async function auth(op,body){const r=await fetch(project+'/auth/v1/'+op,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('Sign-in failed. Check your account details.');return r.json();}
 async function token(){if(!session?.access_token)throw Error('Sign in first.');if((session.expires_at||0)>Date.now()/1000+30)return session.access_token;
 if(!authRefresh)authRefresh=auth('token?grant_type=refresh_token',{refresh_token:session.refresh_token}).then(s=>{storeSession(s);return s.access_token;}).catch(e=>{storeSession(null);logged(false);throw e;}).finally(()=>{authRefresh=null;});return authRefresh;}
@@ -515,7 +516,92 @@ if(visualChange){const s=$('scroll'),pos=s.scrollTop;draw(true);s.scrollTop=pos;
 setInterval(()=>{if(!document.hidden)refresh();},1800);
 setInterval(()=>{if(!document.hidden)refreshBadges().catch(()=>{});},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();refreshBadges().catch(()=>{});}});
-async function openWorkspace(){await load();const requested=Number(location.hash.slice(1));if(list.some(c=>c.id===requested))await select(requested);else await refreshBadges();}
+async function openPersonalWorkspace(){await load();const requested=Number(location.hash.slice(1));if(list.some(c=>c.id===requested))await select(requested);else await refreshBadges();}
+
+const teamOrg='cf70b86e-a7a6-4eb7-9560-ccd073eab840', roleLabels={admin:'Admin',clients:'Clients',landlords:'Landlords'};
+let teamRole=null,teamDepartment=null,teamChat=null,teamBusy=false,teamGeneration=0,teamRendered='';
+const teamHidden=()=>$('teamWorkspace').hidden;
+function teamNode(tag,value,cls){const n=document.createElement(tag);if(value!=null)n.textContent=value;if(cls)n.className=cls;return n;}
+function teamButton(value,click,selected=false){const b=teamNode('button',value);b.type='button';b.onclick=click;if(selected)b.setAttribute('aria-current','page');return b;}
+function initialTeamView(member,hash,query){
+ if(!member)return 'personal';
+ if(member.role==='admin'&&(/^-?\d{1,16}$/.test(hash.slice(1))||query.get('view')==='personal'))return 'personal';
+ return 'team';
+}
+function visibleTeamChats(role,dept,rows){return rows.filter(c=>(role==='admin'||c.department===role)&&(!dept||c.department===dept));}
+function teamSender(chat,msg,member,sourceName){return msg.outgoing?(chat.source_user===member.user_id?'Me · '+member.display_name:sourceName):chat.contact_name;}
+async function teamMembership(){
+ if(synthetic)return null;
+ const u=session?.user?.id;if(!/^[0-9a-f-]{36}$/i.test(u||''))return null;
+ const rows=await req('/rest/v1/wa2_team_member?select=org_id,user_id,display_name,role&org_id=eq.'+teamOrg+'&user_id=eq.'+u);
+ const m=rows[0];return m&&Object.hasOwn(roleLabels,m.role)?m:null;
+}
+function teamNavigation(){
+ const m=teamRole,nav=$('teamMenu');
+ const change=dept=>{teamDepartment=dept;teamChat=null;teamRendered='';teamGeneration++;teamNavigation();$('teamContacts').replaceChildren();$('teamThread').replaceChildren();paintTeam();};
+ nav.replaceChildren();
+ if(m.role==='admin'){
+   nav.append(teamButton('All departments',()=>change(null),teamDepartment===null),teamButton('Clients',()=>change('clients'),teamDepartment==='clients'),teamButton('Landlords',()=>change('landlords'),teamDepartment==='landlords'));
+   nav.append(teamButton('Personal archive',async()=>{$('teamWorkspace').hidden=true;$('workspace').hidden=false;$('teamSwitch').hidden=false;teamGeneration++;await openPersonalWorkspace();}));
+ }else nav.append(teamNode('span',roleLabels[m.role],'team-pill'));
+}
+async function paintTeam(){
+ if(teamHidden()||!teamRole||teamBusy||document.hidden)return;
+ teamBusy=true;const gen=teamGeneration,m=teamRole,dept=teamDepartment;
+ try{
+   const active=await teamMembership();
+   if(gen!==teamGeneration||teamHidden())return;
+   if(!active||active.role!==m.role){$('teamContacts').replaceChildren();$('teamThread').replaceChildren();$('teamMenu').replaceChildren();$('teamStatus').textContent='Your workspace access changed. Sign in again.';teamRole=null;return;}
+   const [contacts,people]=await Promise.all([
+     req('/rest/v1/wa2_team_chat?select=id,source_user,department,contact_name&org_id=eq.'+teamOrg+'&order=department.asc,contact_name.asc'),
+     req('/rest/v1/wa2_team_member?select=user_id,display_name&org_id=eq.'+teamOrg)
+   ]);
+   if(gen!==teamGeneration||teamHidden())return;
+   const names=new Map(people.map(x=>[x.user_id,x.display_name]));
+   const allowed=visibleTeamChats(m.role,dept,contacts);
+   if(!allowed.some(c=>c.id===teamChat))teamChat=null;
+   const selected=allowed.find(x=>x.id===teamChat);
+   const messages=selected?await req('/rest/v1/wa2_team_message?select=source_message,sent_at,outgoing,body&chat_id=eq.'+encodeURIComponent(selected.id)+'&order=sent_at.desc,source_message.desc&limit=100'):[];
+   if(gen!==teamGeneration||teamHidden())return;
+   const signature=JSON.stringify([allowed,people,teamChat,messages]);
+   $('teamStatus').textContent=allowed.length+' '+(allowed.length===1?'conversation':'conversations');
+   if(teamRendered===signature)return;teamRendered=signature;
+   const book=$('teamContacts'),thread=$('teamThread');book.replaceChildren(teamNode('h2','Contacts'));
+   let prev='';for(const row of allowed){
+      if(prev!==row.department){book.append(teamNode('h3',roleLabels[row.department],'team-group'));prev=row.department;}
+      const b=teamButton(row.contact_name,()=>{teamChat=row.id;teamGeneration++;teamRendered='';paintTeam();},row.id===teamChat);
+      b.append(teamNode('small','Source: '+(names.get(row.source_user)||'Team member')));book.append(b);
+   }
+   if(!allowed.length)book.append(teamNode('p','No conversations have been imported into this department yet.'));
+   thread.replaceChildren(teamNode('h2',selected?.contact_name||'Conversation'));
+   if(!selected){thread.append(teamNode('p','Select a contact to read the conversation.'));return;}
+   const source=names.get(selected.source_user)||'Team member';
+   thread.append(teamNode('p',roleLabels[selected.department]+' · Source: '+source,'team-subtitle'));
+   if(!messages.length)thread.append(teamNode('p','No messages in this conversation yet.'));
+   for(const msg of messages.slice().reverse()){
+     const r=teamNode('div',null,'team-message'),by=teamNode('div');
+     by.append(teamNode('strong',teamSender(selected,msg,m,source)),teamNode('small',new Date(msg.sent_at).toLocaleString()));
+     r.append(by,teamNode('p',msg.body||'Non-text message'));thread.append(r);
+   }
+ }catch(e){if(gen===teamGeneration&&!teamHidden())$('teamStatus').textContent='Could not refresh the team workspace.';}
+ finally{teamBusy=false;if(gen!==teamGeneration&&!teamHidden()&&teamRole)queueMicrotask(paintTeam);}
+}
+function showTeam(){
+ teamGeneration++;teamDepartment=teamRole.role==='admin'?null:teamRole.role;teamChat=null;teamRendered='';
+ $('teamContacts').replaceChildren();$('teamThread').replaceChildren();$('workspace').hidden=true;$('teamWorkspace').hidden=false;$('teamSwitch').hidden=true;
+ $('mode').textContent='Team workspace';$('teamIdentity').textContent=teamRole.display_name+' · '+roleLabels[teamRole.role];$('teamStatus').textContent='Loading contacts…';teamNavigation();
+ return paintTeam();
+}
+$('teamSwitch').onclick=showTeam;
+setInterval(()=>{if(!teamHidden())paintTeam();},5000);
+async function openWorkspace(){
+ if(synthetic)return openPersonalWorkspace();
+ try{teamRole=await teamMembership();}
+ catch(err){$('workspace').hidden=true;$('teamWorkspace').hidden=false;$('teamIdentity').textContent='Access check';$('teamStatus').textContent='Could not verify your workspace access.';$('teamMenu').replaceChildren(teamButton('Retry',openWorkspace));return;}
+ if(initialTeamView(teamRole,location.hash,new URLSearchParams(location.search))==='team')return showTeam();
+ $('teamWorkspace').hidden=true;$('workspace').hidden=false;$('teamSwitch').hidden=teamRole?.role!=='admin';return openPersonalWorkspace();
+}
+
 logged(Boolean(session));
 if(synthetic){
   const readingRoomDialogue=["Rain check? Looking at the sky, I think the terrace is out.", "Definitely. I know a place by the station that stays open late.", "The one with the long wooden table?", "That's the one. I'll ask if we can get the end by the window.", "Perfect. I'll bring the prints in a folder this time.", "Good call. The blue one got a little bent last week.", "I reprinted it. Slightly warmer this time.", "Can we put the two versions next to each other?", "Yep. I'll bring both.", "Should I bring tape?", "If you have the paper kind, yes.", "Found some in the kitchen drawer.", "Nice. Also, I think the smaller frame will work better.", "Agreed. Let's keep the big one for the hallway.", "Are we still bringing the old map?", "Just the detail with the street names. The rest can wait.", "Okay. I'll mark the corner we talked about.", "What time are you leaving?", "Around two thirty. I'll message when I'm on the train.", "No rush. I'm there early to get a table.", "Could you check if they still have the little lemon cakes?", "I was going to ask anyway.", "This is why we get along.", "Just got here. Two cakes left. Safely acquired.", "Excellent. Save me the one with more icing.", "I'm not negotiating that in writing.", "Fair. I'm five minutes away.", "I'll leave the folder space clear.", "I'm outside, by the flower stall.", "I can see you. Look up."];
