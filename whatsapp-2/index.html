@@ -596,7 +596,15 @@ async function teamMedia(chat,messages,member){
  try{
    const files=new Map();const prev=cached && now-cached.at<600000 ? cached.files : new Map();
    const rows=await req('/storage/v1/object/list/wa2-team-media','POST',{prefix:id+'/',limit:500,offset:0,sortBy:{column:'created_at',order:'desc'}});
-   const paths=rows.map(x=>x.name).filter(n=>/^[a-f0-9]{64}[.](png|jpe?g|mp4|gif|webp)$/.test(n)&&keys.has(n.split('.')[0]));
+   const objectNames=new Set(rows.map(x=>x.name));
+   if(globalThis.crypto?.subtle){
+     await Promise.all(messages.filter(m=>m.body==='[Photo]'&&keys.has(m.source_message)).map(async m=>{
+       const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('preview:'+m.source_message));
+       const marker=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')+'.png';
+       if(objectNames.has(marker))files.set(m.source_message,{name:marker,expires:0,preview:true});
+     }));
+   }
+   const paths=[...objectNames].filter(n=>/^[a-f0-9]{64}[.](png|jpe?g|mp4|gif|webp)$/.test(n)&&keys.has(n.split('.')[0])&&!files.has(n.split('.')[0]));
    await Promise.all(paths.map(async name=>{
      const prior=prev.get(name.split('.')[0]);
      if(prior&&prior.name===name&&prior.expires-now>60000){files.set(name.split('.')[0],prior);return;}
@@ -611,52 +619,6 @@ async function teamMedia(chat,messages,member){
    }));
    teamMediaCache.set(cacheKey,{at:now,files});return files;
  }catch{return new Map();}
-}
-const teamPhotoFingerprints=new Map();
-function teamPhotoFingerprint(file){
- const old=teamPhotoFingerprints.get(file.name);
- if(old)return old;
- const pending=new Promise(resolve=>{
-   const img=new Image();img.crossOrigin='anonymous';
-   const stop=setTimeout(()=>{img.onload=img.onerror=null;resolve(null);},3500);
-   img.onerror=()=>{clearTimeout(stop);resolve(null);};
-   img.onload=()=>{
-     clearTimeout(stop);
-     try{
-       const c=document.createElement('canvas');c.width=c.height=16;
-       const p=c.getContext('2d',{willReadFrequently:true});
-       p.imageSmoothingQuality='high';p.drawImage(img,0,0,16,16);
-       resolve({w:img.naturalWidth,h:img.naturalHeight,pixels:p.getImageData(0,0,16,16).data});
-     }catch{resolve(null);}
-   };
-   img.src=file.url;
- });
- teamPhotoFingerprints.set(file.name,pending);
- pending.then(v=>{if(!v)teamPhotoFingerprints.delete(file.name);});
- if(teamPhotoFingerprints.size>512)teamPhotoFingerprints.delete(teamPhotoFingerprints.keys().next().value);
- return pending;
-}
-function teamSamePhoto(thumbnail,original,seconds){
- if(!thumbnail||!original||thumbnail.w*1.8>original.w||thumbnail.h*1.8>original.h)return false;
- if(!thumbnail.h||!original.h||Math.abs((thumbnail.w/thumbnail.h)/(original.w/original.h)-1)>.04)return false;
- let delta=0;
- for(let i=0;i<1024;i+=4)for(let j=0;j<3;j++)delta+=Math.abs(thumbnail.pixels[i+j]-original.pixels[i+j]);
- return delta/768<=(seconds>4?2:3);
-}
-async function teamHidePhotoPreviews(messages,files){
- const ordered=messages.slice().reverse(),hidden=new Set(),checks=[];
- for(let i=1;i<ordered.length;i++){
-   const a=ordered[i-1],b=ordered[i],x=files.get(a.source_message),y=files.get(b.source_message);
-   const sec=Math.abs(Date.parse(a.sent_at)-Date.parse(b.sent_at))/1000;
-   // Only a captionless earlier photo can be a discarded thumbnail. Two independent originals stay visible.
-   if(a.body!=='[Photo]'||a.outgoing!==b.outgoing||!(sec<=15)||
-      !x||!y||!/[.](jpg|jpeg|png|webp)$/.test(x.name)||!/[.](jpg|jpeg|png|webp)$/.test(y.name))continue;
-   checks.push(Promise.all([teamPhotoFingerprint(x),teamPhotoFingerprint(y)]).then(([lo,hi])=>{
-       if(teamSamePhoto(lo,hi,sec))hidden.add(a.source_message);
-   }));
- }
- await Promise.all(checks);
- return hidden;
 }
 async function paintTeam(){
  if(teamHidden()||!teamRole||teamBusy||document.hidden)return;
@@ -680,7 +642,7 @@ async function paintTeam(){
    if(gen!==teamGeneration||teamHidden())return;
    const media=selected?await teamMedia(selected,messages,m):new Map();
    if(gen!==teamGeneration||teamHidden())return;
-   const hiddenPhotos=await teamHidePhotoPreviews(messages,media);
+   const hiddenPhotos=new Set([...media].filter(([,f])=>f.preview).map(([id])=>id));
    if(gen!==teamGeneration||teamHidden())return;
    const signature=JSON.stringify([allowed,people,teamChat,messages,counts,[...media].map(([k,v])=>[k,v.name,v.expires]).sort(),[...hiddenPhotos].sort()]);
    $('teamStatus').textContent=allowed.length+' '+(allowed.length===1?'conversation':'conversations');
