@@ -551,7 +551,11 @@ function teamNavigation(){
  const change=dept=>{teamDepartment=dept;$('teamContacts').replaceChildren();teamNavigation();closeTeamChat();};
  nav.replaceChildren();
  if(m.role==='admin'){
-   nav.append(teamButton('All departments',()=>change(null),teamDepartment===null),teamButton('Clients',()=>change('clients'),teamDepartment==='clients'),teamButton('Landlords',()=>change('landlords'),teamDepartment==='landlords'));
+   for(const [key,label] of [['all','All departments'],['clients','Clients'],['landlords','Landlords']]){
+     const dept=key==='all'?null:key;
+     const button=teamButton(label,()=>change(dept),teamDepartment===dept);
+     button.dataset.teamDept=key;button.dataset.teamLabel=label;nav.append(button);
+   }
    nav.append(teamButton('Personal archive',async()=>{$('teamWorkspace').hidden=true;$('workspace').hidden=false;$('teamSwitch').hidden=false;teamGeneration++;await openPersonalWorkspace();}));
  }else nav.append(teamNode('span',roleLabels[m.role],'team-pill'));
 }
@@ -587,6 +591,24 @@ async function teamCounts(m,chats,selected,messages){
   return counts;
 }
 
+function teamDepartmentTotals(rows,counts){
+ const totals={all:0,clients:0,landlords:0};
+ for(const c of rows){
+   if(c.department!=='clients'&&c.department!=='landlords')continue;
+   const n=counts[c.id];
+   if(Number.isSafeInteger(n)&&n>0){totals[c.department]+=n;totals.all+=n;}
+ }
+ return totals;
+}
+function teamUpdateDepartmentBadges(rows,counts){
+ const totals=teamDepartmentTotals(rows,counts);
+ for(const button of $('teamMenu').querySelectorAll('button[data-team-dept]')){
+   const n=totals[button.dataset.teamDept]||0;
+   const label=button.dataset.teamLabel;
+   const text=n?label+' ('+n+' new)':label;
+   if(button.textContent!==text)button.textContent=text;
+ }
+}
 const teamMediaCache=new Map();
 async function teamMedia(chat,messages,member){
  const id=chat.id, keys=new Set(messages.map(m=>m.source_message));
@@ -638,8 +660,10 @@ async function paintTeam(){
    const selected=allowed.find(x=>x.id===teamChat);
    const messages=selected?await req('/rest/v1/wa2_team_message?select=source_message,sent_at,outgoing,body&chat_id=eq.'+encodeURIComponent(selected.id)+'&order=sent_at.desc,source_message.desc&limit=100'):[];
    if(gen!==teamGeneration||teamHidden())return;
-   const counts=await teamCounts(m,allowed,selected,messages);
+   const countScope=m.role==='admin'?visibleTeamChats(m.role,null,contacts):allowed;
+   const counts=await teamCounts(m,countScope,selected,messages);
    if(gen!==teamGeneration||teamHidden())return;
+   if(m.role==='admin')teamUpdateDepartmentBadges(countScope,counts);
    const media=selected?await teamMedia(selected,messages,m):new Map();
    if(gen!==teamGeneration||teamHidden())return;
    const hiddenPhotos=new Set([...media].filter(([,f])=>f.preview).map(([id])=>id));
@@ -690,6 +714,7 @@ function showTeam(){
 }
 $('teamSwitch').onclick=showTeam;
 setInterval(()=>{if(!teamHidden())paintTeam();},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!teamHidden())paintTeam();});
 async function openWorkspace(){
  if(synthetic)return openPersonalWorkspace();
  try{teamRole=await teamMembership();}
