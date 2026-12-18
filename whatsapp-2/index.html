@@ -685,7 +685,7 @@ async function paintTeam(){
 function showTeam(){
  teamGeneration++;teamDepartment=teamRole.role==='admin'?null:teamRole.role;const requestedTeamChat=new URLSearchParams(location.search).get('teamChat');teamChat=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(requestedTeamChat||'')?requestedTeamChat:null;teamRendered='';
  teamScreen(false);$('teamContacts').replaceChildren();$('teamThread').replaceChildren();$('workspace').hidden=true;$('teamWorkspace').hidden=false;$('teamSwitch').hidden=true;
- $('mode').textContent='Team workspace';$('teamIdentity').textContent=teamRole.display_name+' · '+roleLabels[teamRole.role];$('teamStatus').textContent='Loading contacts…';teamNavigation();
+ $('mode').textContent='Team workspace';$('teamIdentity').textContent=teamRole.role==='admin'?'Admin':(teamRole.display_name+' · '+roleLabels[teamRole.role]);$('teamStatus').textContent='Loading contacts…';teamNavigation();
  return paintTeam();
 }
 $('teamSwitch').onclick=showTeam;
