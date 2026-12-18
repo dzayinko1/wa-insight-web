@@ -545,6 +545,38 @@ function teamNavigation(){
    nav.append(teamButton('Personal archive',async()=>{$('teamWorkspace').hidden=true;$('workspace').hidden=false;$('teamSwitch').hidden=false;teamGeneration++;await openPersonalWorkspace();}));
  }else nav.append(teamNode('span',roleLabels[m.role],'team-pill'));
 }
+
+const teamMarkKey=(m,c)=>'wa2.team.lastSeen.'+m.user_id+'.'+c;
+function teamReadMark(m,c){try{return JSON.parse(localStorage.getItem(teamMarkKey(m,c))||'null');}catch(_){return null;}}
+function teamSaveMark(m,c,row){try{localStorage.setItem(teamMarkKey(m,c),JSON.stringify(row?{sent_at:row.sent_at,source_message:row.source_message}:{sent_at:'1970-01-01T00:00:00Z',source_message:''}));}catch(_){}}
+function teamCountParams(chat,mark){
+  const params=new URLSearchParams({select:'source_message',chat_id:'eq.'+chat,outgoing:'eq.false'});
+  if(mark.source_message)params.set('or','(sent_at.gt.'+mark.sent_at+',and(sent_at.eq.'+mark.sent_at+',source_message.gt.'+mark.source_message+'))');
+  else params.set('sent_at','gt.'+mark.sent_at);
+  return params;
+}
+async function teamCounts(m,chats,selected,messages){
+  if(selected)teamSaveMark(m,selected.id,messages[0]);
+  const counts={};
+  for(let i=0;i<chats.length;i+=6)await Promise.all(chats.slice(i,i+6).map(async c=>{
+    if(c.id===selected?.id)return;
+    try{
+      const mark=teamReadMark(m,c.id);
+      if(!mark){
+        const newest=await req('/rest/v1/wa2_team_message?select=sent_at,source_message&chat_id=eq.'+encodeURIComponent(c.id)+'&order=sent_at.desc,source_message.desc&limit=1');
+        teamSaveMark(m,c.id,newest[0]);return;
+      }
+      if(!/^[\dT:Z.+-]+$/.test(mark.sent_at||'')||!/^([a-f0-9]{64})?$/.test(mark.source_message||''))return;
+      const access=await token();
+      const r=await fetch(project+'/rest/v1/wa2_team_message?'+teamCountParams(c.id,mark).toString(),{method:'HEAD',cache:'no-store',headers:{apikey:key,Authorization:'Bearer '+access,Prefer:'count=exact',Range:'0-0'}});
+      if(!r.ok&&r.status!==416)return;
+      const n=Number((r.headers.get('Content-Range')||'').split('/')[1]);
+      if(Number.isSafeInteger(n)&&n>0)counts[c.id]=n;
+    }catch(_){}
+  }));
+  return counts;
+}
+
 async function paintTeam(){
  if(teamHidden()||!teamRole||teamBusy||document.hidden)return;
  teamBusy=true;const gen=teamGeneration,m=teamRole,dept=teamDepartment;
@@ -563,14 +595,16 @@ async function paintTeam(){
    const selected=allowed.find(x=>x.id===teamChat);
    const messages=selected?await req('/rest/v1/wa2_team_message?select=source_message,sent_at,outgoing,body&chat_id=eq.'+encodeURIComponent(selected.id)+'&order=sent_at.desc,source_message.desc&limit=100'):[];
    if(gen!==teamGeneration||teamHidden())return;
-   const signature=JSON.stringify([allowed,people,teamChat,messages]);
+   const counts=await teamCounts(m,allowed,selected,messages);
+   if(gen!==teamGeneration||teamHidden())return;
+   const signature=JSON.stringify([allowed,people,teamChat,messages,counts]);
    $('teamStatus').textContent=allowed.length+' '+(allowed.length===1?'conversation':'conversations');
    if(teamRendered===signature)return;teamRendered=signature;
    const book=$('teamContacts'),thread=$('teamThread');book.replaceChildren(teamNode('h2','Contacts'));
    let prev='';for(const row of allowed){
       if(prev!==row.department){book.append(teamNode('h3',roleLabels[row.department],'team-group'));prev=row.department;}
       const b=teamButton(row.contact_name,()=>{teamChat=row.id;teamGeneration++;teamRendered='';paintTeam();},row.id===teamChat);
-      b.append(teamNode('small','Source: '+(names.get(row.source_user)||'Team member')));book.append(b);
+      b.append(teamNode('small','Source: '+(names.get(row.source_user)||'Team member')));if(counts[row.id])b.append(teamNode('small',counts[row.id]+' new','team-unread'));book.append(b);
    }
    if(!allowed.length)book.append(teamNode('p','No conversations have been imported into this department yet.'));
    thread.replaceChildren(teamNode('h2',selected?.contact_name||'Conversation'));
