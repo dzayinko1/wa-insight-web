@@ -658,7 +658,7 @@ async function paintTeam(){
    const allowed=visibleTeamChats(m.role,dept,contacts);
    if(!allowed.some(c=>c.id===teamChat))teamChat=null;
    const selected=allowed.find(x=>x.id===teamChat);
-   const messages=selected?await req('/rest/v1/wa2_team_message?select=source_message,sent_at,outgoing,body&chat_id=eq.'+encodeURIComponent(selected.id)+'&order=sent_at.desc,source_message.desc&limit=100'):[];
+   const messages=selected?await req('/rest/v1/wa2_team_message?select=source_message,sent_at,outgoing,body,reactions&chat_id=eq.'+encodeURIComponent(selected.id)+'&order=sent_at.desc,source_message.desc&limit=100'):[];
    if(gen!==teamGeneration||teamHidden())return;
    const countScope=m.role==='admin'?visibleTeamChats(m.role,null,contacts):allowed;
    const counts=await teamCounts(m,countScope,selected,messages);
@@ -701,6 +701,7 @@ async function paintTeam(){
        else{el.loading='lazy';el.alt=msg.body==='[Sticker]'?'Sticker':msg.body==='[GIF]'?'GIF':'Photo';}
        content.append(el);
      }
+     if(Array.isArray(msg.reactions)&&msg.reactions.length&&msg.body!=="⚠ Sensitive information hidden"){const strip=teamNode("div",null,"reactions");strip.setAttribute("aria-label","Message reactions");for(const value of msg.reactions.slice(0,64)){if(typeof value==="string"&&value.length<=64)strip.append(teamNode("span",value));}content.append(strip);}
      r.append(by,content);thread.append(r);
    }
  }catch(e){if(gen===teamGeneration&&!teamHidden())$('teamStatus').textContent='Could not refresh the team workspace.';}
