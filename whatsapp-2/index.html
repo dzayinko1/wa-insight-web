@@ -658,7 +658,7 @@ async function paintTeam(){
    const allowed=visibleTeamChats(m.role,dept,contacts);
    if(!allowed.some(c=>c.id===teamChat))teamChat=null;
    const selected=allowed.find(x=>x.id===teamChat);
-   const messages=selected?await req('/rest/v1/wa2_team_message?select=source_message,sent_at,outgoing,body,reactions&chat_id=eq.'+encodeURIComponent(selected.id)+'&order=sent_at.desc,source_message.desc&limit=100'):[];
+   const messages=selected?await req('/rest/v1/wa2_team_message?select=source_message,sent_at,outgoing,body,reactions,reply_to_source_message&chat_id=eq.'+encodeURIComponent(selected.id)+'&order=sent_at.desc,source_message.desc&limit=100'):[];
    if(gen!==teamGeneration||teamHidden())return;
    const countScope=m.role==='admin'?visibleTeamChats(m.role,null,contacts):allowed;
    const counts=await teamCounts(m,countScope,selected,messages);
@@ -688,11 +688,27 @@ async function paintTeam(){
    const source=names.get(selected.source_user)||'Team member';
    thread.append(teamNode('p',roleLabels[selected.department]+' · Source: '+source,'team-subtitle'));
    if(!messages.length)thread.append(teamNode('p','No messages in this conversation yet.'));
+   const byMsg=new Map(messages.map(x=>[x.source_message,x]));
    for(const msg of messages.slice().reverse()){
      if(hiddenPhotos.has(msg.source_message))continue;
      const r=teamNode('div',null,'team-message'),by=teamNode('div');
      by.append(teamNode('strong',teamSender(selected,msg,m,source)),teamNode('small',new Date(msg.sent_at).toLocaleString()));
      const content=teamNode('div'),file=media.get(msg.source_message);
+     if(msg.reply_to_source_message && msg.body!=='⚠ Sensitive information hidden'){
+       const target=byMsg.get(msg.reply_to_source_message);
+       const visibleTarget=target&&!hiddenPhotos.has(target.source_message);
+       const quote=teamNode('div',null,'team-reply');
+       quote.style.cssText='border-left:3px solid #5e9f89;padding:5px 9px;margin:0 0 7px;background:rgba(94,159,137,.10);border-radius:4px;overflow-wrap:anywhere';
+       const label=visibleTarget?'Reply to '+teamSender(selected,target,m,source):'Reply';
+       quote.append(teamNode('strong',label));
+       const preview=visibleTarget?(target.body||'Non-text message'):'Message outside the current view';
+       quote.append(teamNode('p',preview.slice(0,160)));
+       const attachment=visibleTarget&&target.body!=='⚠ Sensitive information hidden'?media.get(target.source_message):null;
+       if(attachment&&!attachment.preview&&/\.(jpg|jpeg|png|gif|webp)$/i.test(attachment.name)){
+         const thumb=teamNode('img');thumb.src=attachment.url;thumb.alt='Quoted attachment';thumb.loading='lazy';thumb.style.cssText='width:54px;height:54px;object-fit:cover;border-radius:4px';quote.append(thumb);
+       }
+       content.append(quote);
+     }
      if(!file||!['[Photo]','[GIF]','[Sticker]'].includes(msg.body))content.append(teamNode('p',msg.body||'Non-text message'));
      if(file){
        const video=file.name.endsWith('.mp4'),el=document.createElement(video?'video':'img');
