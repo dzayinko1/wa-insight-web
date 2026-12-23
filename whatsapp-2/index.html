@@ -620,7 +620,10 @@ async function teamMedia(chat,messages,member){
    const rows=await req('/storage/v1/object/list/wa2-team-media','POST',{prefix:id+'/',limit:500,offset:0,sortBy:{column:'created_at',order:'desc'}});
    const objectNames=new Set(rows.map(x=>x.name));
    if(globalThis.crypto?.subtle){
-     await Promise.all(messages.filter(m=>m.body==='[Photo]'&&keys.has(m.source_message)).map(async m=>{
+     // A trusted importer marker identifies a thumbnail, including captioned photos.
+     // Never hide an independently meaningful message with a reaction or quoted reply.
+     const replyTargets=new Set(messages.map(m=>m.reply_to_source_message).filter(Boolean));
+     await Promise.all(messages.filter(m=>keys.has(m.source_message)&&m.body!=='⚠ Sensitive information hidden'&&!m.reactions?.length&&!m.reply_to_source_message&&!replyTargets.has(m.source_message)).map(async m=>{
        const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('preview:'+m.source_message));
        const marker=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')+'.png';
        if(objectNames.has(marker))files.set(m.source_message,{name:marker,expires:0,preview:true});
