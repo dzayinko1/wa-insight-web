@@ -668,7 +668,7 @@ function teamVideo(id,file,note){
  if(note){
   el.style.cssText='display:block;width:240px;height:240px;max-width:100%;border-radius:50%;object-fit:cover;cursor:pointer;background:#000';
   el.setAttribute('aria-label','Video note');
-  const button=teamButton('▶ Play',()=>{});button.style.cssText='margin-top:6px';
+  const button=teamButton('▶ Play',()=>{});button.style.cssText='display:block;width:240px;max-width:100%;margin-top:6px';
   const toggle=()=>{if(el.paused)el.play().catch(()=>{});else el.pause();};
   el.onclick=toggle;button.onclick=toggle;
   el.addEventListener('play',()=>{button.textContent='❚❚ Pause';});
