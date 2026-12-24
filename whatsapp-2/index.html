@@ -657,6 +657,29 @@ async function teamMedia(chat,messages,member){
    teamMediaCache.set(cacheKey,{at:now,files});return files;
  }catch{return new Map();}
 }
+const teamVideoPlayers=new Map();
+function teamVideo(id,file,note){
+ let box=teamVideoPlayers.get(id);
+ if(box){const el=box.querySelector('video');if(el.dataset.url===file.url||!el.paused)return box;}
+ const at=box?box.querySelector('video').currentTime:0;
+ box=document.createElement('div');box.className=note?'team-video-note':'team-video';box.style.cssText='margin-top:4px';
+ const el=document.createElement('video');el.className='team-attachment';el.playsInline=true;el.preload='metadata';el.src=file.url+'#t=0.1';el.dataset.url=file.url;
+ if(at)el.addEventListener('loadedmetadata',()=>{el.currentTime=at;},{once:true});
+ if(note){
+  el.style.cssText='display:block;width:240px;height:240px;max-width:100%;border-radius:50%;object-fit:cover;cursor:pointer;background:#000';
+  el.setAttribute('aria-label','Video note');
+  const button=teamButton('▶ Play',()=>{});button.style.cssText='margin-top:6px';
+  const toggle=()=>{if(el.paused)el.play().catch(()=>{});else el.pause();};
+  el.onclick=toggle;button.onclick=toggle;
+  el.addEventListener('play',()=>{button.textContent='❚❚ Pause';});
+  el.addEventListener('pause',()=>{button.textContent='▶ Play';});
+  box.append(el,button);
+ }else{
+  el.controls=true;el.style.cssText='display:block;max-width:min(100%,420px);max-height:480px;background:#000';el.setAttribute('aria-label','Video');
+  box.append(el);
+ }
+ teamVideoPlayers.set(id,box);return box;
+}
 async function paintTeam(){
  if(teamHidden()||!teamRole||teamBusy||document.hidden)return;
  teamBusy=true;const gen=teamGeneration,m=teamRole,dept=teamDepartment;
@@ -730,8 +753,9 @@ async function paintTeam(){
      const gone=/^(Deleted by (?:user|team)) · /.exec(msg.body||'');
      const text=gone?msg.body.slice(gone[0].length):msg.body;
      if(gone){const badge=teamNode('p','🗑 '+gone[1],'team-deleted');badge.style.cssText='display:inline-block;margin:0 0 5px;padding:2px 8px;border-radius:999px;border:1px solid #c4524a;color:#c4524a;font-size:12px;font-weight:600';content.append(badge);}
-     if(!file||!['[Photo]','[GIF]','[Sticker]'].includes(text))content.append(teamNode('p',text||'Non-text message'));
+     if(!file||!['[Photo]','[GIF]','[Sticker]','[Video message]','[Video note]'].includes(text))content.append(teamNode('p',text||'Non-text message'));
      if(file&&/[.](ogg|m4a|mp3|aac)$/.test(file.name))content.append(teamAudio(msg.source_message,file));
+     else if(file&&file.name.endsWith('.mp4')&&text!=='[GIF]')content.append(teamVideo(msg.source_message,file,text==='[Video note]'));
      else if(file){
        const video=file.name.endsWith('.mp4'),el=document.createElement(video?'video':'img');
        el.className='team-attachment';el.src=file.url;
