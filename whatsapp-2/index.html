@@ -661,7 +661,10 @@ async function paintTeam(){
    const allowed=visibleTeamChats(m.role,dept,contacts);
    if(!allowed.some(c=>c.id===teamChat))teamChat=null;
    const selected=allowed.find(x=>x.id===teamChat);
-   const messages=selected?await req('/rest/v1/wa2_team_message?select=source_message,sent_at,outgoing,body,reactions,reply_to_source_message&chat_id=eq.'+encodeURIComponent(selected.id)+'&order=sent_at.desc,source_message.desc&limit=100'):[];
+   const historyOptions=new URLSearchParams(location.search);
+   const requestedHistory=Number(historyOptions.get('history'));
+   const historyLimit=selected&&selected.id===historyOptions.get('teamChat')&&Number.isInteger(requestedHistory)&&requestedHistory>=100&&requestedHistory<=500?requestedHistory:100;
+   const messages=selected?await req('/rest/v1/wa2_team_message?select=source_message,sent_at,outgoing,body,reactions,reply_to_source_message&chat_id=eq.'+encodeURIComponent(selected.id)+'&order=sent_at.desc,source_message.desc&limit='+historyLimit):[];
    if(gen!==teamGeneration||teamHidden())return;
    const countScope=m.role==='admin'?visibleTeamChats(m.role,null,contacts):allowed;
    const counts=await teamCounts(m,countScope,selected,messages);
