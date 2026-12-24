@@ -610,6 +610,18 @@ function teamUpdateDepartmentBadges(rows,counts){
  }
 }
 const teamMediaCache=new Map();
+const teamAudioPlayers=new Map();
+function teamAudio(id,file){
+ let el=teamAudioPlayers.get(id);
+ if(!el||(el.dataset.url!==file.url&&el.paused)){
+  const at=el?el.currentTime:0;
+  el=document.createElement('audio');el.className='team-audio';el.controls=true;el.preload='none';el.src=file.url;el.dataset.url=file.url;
+  el.style.cssText='display:block;width:100%;max-width:320px;margin-top:4px';el.setAttribute('aria-label','Voice message');
+  if(at)el.addEventListener('loadedmetadata',()=>{el.currentTime=at;},{once:true});
+  teamAudioPlayers.set(id,el);
+ }
+ return el;
+}
 async function teamMedia(chat,messages,member){
  const id=chat.id, keys=new Set(messages.map(m=>m.source_message));
  const cacheKey=member.user_id+':'+id;
@@ -629,7 +641,7 @@ async function teamMedia(chat,messages,member){
        if(objectNames.has(marker))files.set(m.source_message,{name:marker,expires:0,preview:true});
      }));
    }
-   const paths=[...objectNames].filter(n=>/^[a-f0-9]{64}[.](png|jpe?g|mp4|gif|webp)$/.test(n)&&keys.has(n.split('.')[0])&&!files.has(n.split('.')[0]));
+   const paths=[...objectNames].filter(n=>/^[a-f0-9]{64}[.](png|jpe?g|mp4|gif|webp|ogg|m4a|mp3|aac)$/.test(n)&&keys.has(n.split('.')[0])&&!files.has(n.split('.')[0]));
    await Promise.all(paths.map(async name=>{
      const prior=prev.get(name.split('.')[0]);
      if(prior&&prior.name===name&&prior.expires-now>60000){files.set(name.split('.')[0],prior);return;}
@@ -715,12 +727,16 @@ async function paintTeam(){
        }
        content.append(quote);
      }
-     if(!file||!['[Photo]','[GIF]','[Sticker]'].includes(msg.body))content.append(teamNode('p',msg.body||'Non-text message'));
-     if(file){
+     const gone=/^(Deleted by (?:user|team)) · /.exec(msg.body||'');
+     const text=gone?msg.body.slice(gone[0].length):msg.body;
+     if(gone){const badge=teamNode('p','🗑 '+gone[1],'team-deleted');badge.style.cssText='display:inline-block;margin:0 0 5px;padding:2px 8px;border-radius:999px;border:1px solid #c4524a;color:#c4524a;font-size:12px;font-weight:600';content.append(badge);}
+     if(!file||!['[Photo]','[GIF]','[Sticker]'].includes(text))content.append(teamNode('p',text||'Non-text message'));
+     if(file&&/[.](ogg|m4a|mp3|aac)$/.test(file.name))content.append(teamAudio(msg.source_message,file));
+     else if(file){
        const video=file.name.endsWith('.mp4'),el=document.createElement(video?'video':'img');
        el.className='team-attachment';el.src=file.url;
        if(video){el.muted=true;el.playsInline=true;el.loop=true;el.controls=true;el.preload='metadata';}
-       else{el.loading='lazy';el.alt=msg.body==='[Sticker]'?'Sticker':msg.body==='[GIF]'?'GIF':'Photo';}
+       else{el.loading='lazy';el.alt=text==='[Sticker]'?'Sticker':text==='[GIF]'?'GIF':'Photo';}
        content.append(el);
      }
      if(Array.isArray(msg.reactions)&&msg.reactions.length&&msg.body!=="⚠ Sensitive information hidden"){const strip=teamNode("div",null,"reactions");strip.setAttribute("aria-label","Message reactions");for(const value of msg.reactions.slice(0,64)){if(typeof value==="string"&&value.length<=64)strip.append(teamNode("span",value));}content.append(strip);}
